@@ -15,7 +15,7 @@ export type Mejora = { id: string; orden: number; area: string; titulo: string; 
 export const OBJETIVOS = {
   reels: { min: 3, txt: "3-4 por semana (más no ayuda si no se ven enteros)" },
   vistas: { min: 300, txt: "300 visualizaciones de reels a la semana sin promoción" },
-  retencion: { min: 10, txt: "10 s vistos de media por reel" },
+  retencion: { min: 15, txt: "15 s vistos de media (casi la mitad de un reel de 30-35 s)" },
   guardados: { min: 2, txt: "2 guardados + compartidos a la semana (lo que más mueve Instagram)" },
   seguidoresNuevos: { min: 5, txt: "5 seguidores nuevos a la semana" },
   visitasIg: { min: 15, txt: "15 visitas a la web desde Instagram a la semana" },

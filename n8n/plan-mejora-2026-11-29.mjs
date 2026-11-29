@@ -3,7 +3,7 @@
 // «Instagram y web» → «Plan de mejora». Cada mejora: por qué (con los números de hoy), pasos marcables (quién: tú / Claude /
 // automático), cómo se mide y cuándo se revisa. Se puede volver a pasar: los pasos ya marcados se conservan (por su texto).
 // Números de partida (29-11): 12 reels en 3 semanas, 5-125 visualizaciones, 5-22 s vistos de media en vídeos de 35-49 s,
-// 0 guardados y 0 compartidos; 35 historias con 0-5 personas de alcance; 32 seguidores; web 50 visitas la última semana,
+// 0 guardados y 0 compartidos (10-13 s vistos de media por semana); 35 historias con 0-5 personas de alcance; 32 seguidores; web 50 visitas la última semana,
 // 0 citas y 0 contactos en 30 días. Sin precios en nada público (esto es privado).
 // Uso: node --env-file=.env.local n8n/plan-mejora-2026-11-29.mjs
 import postgres from 'postgres';
@@ -21,8 +21,8 @@ const MEJORAS = [
       tu('Llamar a los que tienen teléfono (5 como mucho)', '2026-12-17'), tu('Cada tarde, escribir a las de «Para escribir hoy»'),
       tu('Felicitar las fiestas a las empresas con las que has hablado', '2026-12-22'), cl('Tercera tanda con lo aprendido', '2027-01-11')] },
   { id: 'reels-gancho', area: 'Instagram', titulo: 'Reels más cortos y con el gancho en el primer segundo',
-    por_que: 'De los reels de 35-49 s se ven de media 5-12 s: casi nadie llega al final, y por eso Instagram no los enseña a más gente. En 12 reels hay 0 guardados y 0 compartidos. El problema no es cuántos subimos, es que no se ven enteros. Los que más retienen (21 s) son los que van directos a un ejemplo concreto.',
-    medida: '10 s vistos de media por reel y al menos 2 guardados o compartidos a la semana.', revisar: '2027-01-25',
+    por_que: 'De reels de 35-49 s se ven de media 10-13 s a la semana (entre 5 y 22 s según el reel): casi nadie llega al final, y por eso Instagram no los enseña a más gente. En 12 reels hay 0 guardados y 0 compartidos. El problema no es cuántos subimos, es que no se ven enteros. Los que más retienen (21 s) son los que van directos a un ejemplo concreto.',
+    medida: '15 s vistos de media por reel y al menos 2 guardados o compartidos a la semana.', revisar: '2027-01-25',
     pasos: [cl('Los reels de enero, de 20-30 s (35 como mucho)', '2026-12-14'), cl('Primer segundo: el problema escrito en grande y dicho, sin presentación ni marca', '2026-12-14'),
       cl('Una sola idea por reel y un final que invite a guardarlo («guárdalo para…»)', '2026-12-14'),
       au('Cada domingo, el resumen compara la retención de cada reel con la media'), tu('Si un reel pasa de 15 s de media, dímelo: se repite ese formato')] },
@@ -30,7 +30,7 @@ const MEJORAS = [
     por_que: 'Para una cuenta pequeña, 3-4 reels por semana es lo recomendado y lo que podemos hacer bien. Subir a diario con la retención de hoy solo multiplica vídeos que no se ven. Los sábados a las 22:30 han dado 2 de los 3 mejores reels (125 y 60 visualizaciones): ese hueco se queda.',
     medida: '300 visualizaciones de reels a la semana sin pagar promoción.', revisar: '2027-01-25',
     pasos: [au('Diciembre programado: lunes, miércoles y viernes a las 21:00 + sábado a las 22:30', true), cl('Enero con el mismo ritmo', '2026-12-14'),
-      cl('Si la retención llega a 10 s, probar un 5.º reel el domingo por la noche', '2027-01-25')] },
+      cl('Si la retención llega a 15 s, probar un 5.º reel el domingo por la noche', '2027-01-25')] },
   { id: 'prueba-visible', area: 'Web e Instagram', titulo: 'Enseñar pruebas reales: el programa, un ejemplo y quién está detrás',
     por_que: 'Todo lo que se ve es Tuerqui en dibujos: ni una pantalla del programa de verdad, ni un resultado, ni una persona. Sin pruebas, nadie da el paso de pedir una cita a un desconocido.',
     medida: 'Una pieza de prueba al mes y más clics en «Pide tu diagnóstico».', revisar: '2027-01-29',
