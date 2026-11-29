@@ -218,6 +218,13 @@ if (cmd === 'cargar') {
   const [prev] = await sql`select value from seo.settings where key = 'ig_seguidores_lista'`;
   const antes = new Set(prev?.value?.lista ?? []);
   const ahora = (j.seguidores ?? []).map((x) => String(x).toLowerCase());
+  // 29-11-2026: freno de seguridad (igual que en el Radar). Si la lectura de Instagram llega vacía o a medias, no se apunta
+  // nada: si no, todos saldrían como «deja de seguirnos». Para una bajada grande de verdad: FORZAR=1
+  const seguidosAntes = (prev?.value?.seguidos ?? []).length, seguidosAhora = (j.seguidos ?? []).length;
+  if (!process.env.FORZAR && ((antes.size >= 10 && ahora.length < antes.size * 0.5) || (seguidosAntes >= 10 && seguidosAhora < seguidosAntes * 0.5))) {
+    console.error(`⚠ Listas sospechosas: ${ahora.length} seguidores y ${seguidosAhora} seguidos (antes ${antes.size} y ${seguidosAntes}). No se ha cambiado nada; si es real, repetir con FORZAR=1.`);
+    process.exit(1);
+  }
   if (prev) {
     for (const c of ahora.filter((x) => !antes.has(x))) await sql`insert into seo.ig_recibidos (tipo, cuenta, fecha) values ('nos_sigue', ${c}, ${hoy()}) on conflict do nothing`;
     for (const c of [...antes].filter((x) => !ahora.includes(x))) await sql`insert into seo.ig_recibidos (tipo, cuenta, fecha) values ('deja_de_seguir', ${c}, ${hoy()}) on conflict do nothing`;
