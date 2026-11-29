@@ -92,8 +92,9 @@ export async function calendario(desde: string, hasta: string) {
     for (const p of piezas) if (p.fecha === f && p.tipo !== "historia" && !usadas.has(p.id) && !enPlan.has(p.id)) publicaciones.push(aPub(p, diaSemana(f) === 6 ? "22:30" : "21:00", `cola (ig_cola «${p.id}», fecha ${f}), sin día en el plan`));
     const historias = piezas.filter((p) => p.tipo === "historia" && p.fecha === f).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)).map((p) => aPub(p, "20:30", `banco de historias (ig_cola «${p.id}», n.º ${p.orden ?? "—"})`));
     const agente = tareasPlan.filter((t) => !t.ref && t.tipo !== "historia").map((t) => (t.tipo === "preparar" ? `Para Claude: ${t.detalle}` : t.detalle));
-    const avisoReel = tareasPlan.find((t) => t.tipo === "historia" && /aviso (del reel|de la publicaci)/i.test(t.detalle));
-    if (avisoReel && publicaciones.length) agente.unshift("Historia automática avisando de la publicación de hoy");
+    // 29-11-2026: el aviso sale SIEMPRE justo al publicarse la pieza (reelNoche → avisoHistoria), también los sábados
+    const pieza = publicaciones.find((p) => p.estado !== "falta");
+    if (pieza) agente.unshift(`${pieza.hora}: sale ${pieza.tipo === "carrusel" ? "el carrusel" : "el reel"} y, justo al publicarse, la historia «${pieza.tipo === "carrusel" ? "Nuevo en el perfil" : "Nuevo vídeo"}» que lleva a él`);
 
     const guardadas = new Map(mias.filter((m) => m.fecha === f).map((m) => [m.id, m]));
     // rutinas: de hoy en adelante (en días pasados solo las que se marcaron)
