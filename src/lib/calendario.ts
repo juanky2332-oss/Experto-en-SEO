@@ -23,7 +23,7 @@ export type Tarea = { id: string; area: string; titulo: string; detalle: string 
 export type DiaCal = { fecha: string; festivo: string | null; publicaciones: Publicacion[]; historias: Publicacion[]; agente: string[]; tareas: Tarea[]; avisos: string[] };
 
 const FESTIVOS: Record<string, string> = {
-  "2026-12-08": "Inmaculada", "2026-12-25": "Navidad", "2027-01-01": "Año Nuevo", "2027-01-06": "Reyes",
+  "2026-12-08": "Inmaculada", "2026-12-24": "Nochebuena", "2026-12-25": "Navidad", "2026-12-31": "Nochevieja", "2027-01-01": "Año Nuevo", "2027-01-06": "Reyes",
   "2027-03-19": "San José", "2027-04-01": "Jueves Santo", "2027-04-02": "Viernes Santo",
 };
 const dm = (f: string | null) => (f ? `${Number(f.slice(8))}-${Number(f.slice(5, 7))}` : "—");
@@ -117,7 +117,7 @@ export async function calendario(desde: string, hasta: string) {
   if (!ultReel || ultReel < sumar(hoy, 21)) generales.push(`Los reels programados llegan hasta el ${dm(ultReel)}. Dile a Claude «prepara los reels del mes siguiente».`);
   // historial: las últimas marcas (quién, cuándo y qué), y cómo va el rango
   const historial = await sql<{ at: string; accion: string; resumen: string; tarea: string | null }[]>`select created_at at, action accion, summary resumen, target_id tarea
-    from seo.actions where target_type = 'mis_tareas' order by created_at desc limit 40`;
+    from seo.actions where target_type in ('mis_tareas', 'ig_plan') order by created_at desc limit 40`;
   const todas = dias.flatMap((d) => d.tareas.filter((t) => d.fecha <= hoy));
   const resumen = { hastaHoy: todas.length, hechasHastaHoy: todas.filter((t) => t.hecho).length, pendientesAtrasadas: dias.filter((d) => d.fecha < hoy).flatMap((d) => d.tareas.filter((t) => !t.hecho).map((t) => ({ fecha: d.fecha, id: t.id, titulo: t.titulo }))) };
   return { generado: new Date().toISOString(), hoy, desde, hasta, dias, avisos: generales, historial, resumen, hasta_historias: ultHist, hasta_seguir: ultSeguir, hasta_reels: ultReel };

@@ -24,8 +24,7 @@ const PLAN = [
   T("2026-12-03", "google", 30, "Crea la ficha de Google Business",
     "Textos para copiar y pegar en «ficha-google-business.md» y fotos en la carpeta «fotos-google» (las dos en la carpeta del Radar). Sin dirección visible: zona de servicio. Es lo que más ayuda a salir en «consultoría IA Murcia».",
     "https://business.google.com/create"),
-  T("2026-12-03", "instagram", 2, "Dile a Claude: «prepara dos semanas de Instagram»",
-    "Las historias y el plan del agente (seguir y comentar) llegan hasta el 11-12. Con una sola frase lo deja todo listo desde el 14-12 y sale aquí solo."),
+  // (la tarea «prepara dos semanas de Instagram» del 3-12 ya no hace falta: el 29-11 se dejó todo programado hasta el 30-12)
   T("2026-12-04", "web", 5, "Decide si abres huecos de mañana para el diagnóstico",
     "Ahora solo hay de 19:00 a 20:30 (viernes desde las 16:00) y un gerente decide por la mañana. Propuesta: martes y jueves de 9:00 a 13:00. Si te va bien, díselo a Claude («abre huecos de mañana en la reserva»).",
     "https://transformaconia.com/diagnostico/"),
@@ -53,6 +52,17 @@ const PLAN = [
     "Al taller que ya trabaja con nosotros: el enlace «Pedir reseñas» de la ficha, por WhatsApp, con una frase tuya. Nunca reseñas inventadas ni de amigos que no nos conocen de trabajo."),
   T("2026-12-17", "clientes", 20, "Llama a los de la tanda que tienen teléfono y no contestaron",
     "Como mucho 5 llamadas cortas: «te escribí sobre…, ¿te lo llegaste a ver?». Si interesa, se le da cita por videollamada en /diagnostico/. Apunta lo que digan en el Radar."),
+  // 29-11-2026 (él: «¿es poco movimiento?»): el contenido de Instagram ya es mucho para la cuenta; lo que falta son
+  // conversaciones con empresas. Se adelanta una segunda tanda de correos a diciembre (antes de las fiestas) y se felicita.
+  T("2026-12-15", "clientes", 5, "Dile a Claude: «prepara la segunda tanda de correos»",
+    "Otras 15 empresas de la Región del Radar (las de la Cantera, con Instagram y web verificados). Mismo formato de 4 líneas y sin precios. Quedan como borradores; tú las mandas del 16 al 18."),
+  T("2026-12-16", "clientes", 10, "Envía 5 correos de la segunda tanda", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
+  T("2026-12-17", "clientes", 10, "Envía otros 5 correos de la segunda tanda", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
+  T("2026-12-18", "clientes", 10, "Envía los últimos 5 de la segunda tanda", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
+  T("2026-12-22", "clientes", 15, "Felicita las fiestas a las empresas con las que has hablado",
+    "Un mensaje corto y con su nombre (por Instagram o por correo) a quien te haya contestado, te siga o hayas escrito este mes. Nada de vender: «gracias por el año, nos vemos en enero». Es lo que hace que se acuerden de ti. La historia del 17-12 explica cómo hacerlo con la IA."),
+  T("2027-01-08", "clientes", 10, "Recordatorio a los de la segunda tanda que no contestaron",
+    "Dile a Claude «prepara los recordatorios de la segunda tanda» y envíalos desde Borradores. Después de Reyes es buen momento: vuelven a la oficina."),
   T("2026-12-18", "web", 15, "Da de alta la empresa en 2 directorios más", "Hotfrog e Infoisinfo, con los mismos datos.", "https://www.hotfrog.es/"),
 
   // ── Navidad (21-12 → 31-12): poco, lo justo para no perder ritmo
@@ -74,17 +84,17 @@ const PLAN = [
     "A alguien que nos conozca de trabajo de verdad (cliente o empresa con la que se haya hecho algo)."),
 
   // ── Enero, semanas 2-3 (11-01 → 22-01): segunda tanda de correos
-  T("2027-01-11", "clientes", 5, "Dile a Claude: «prepara la segunda tanda de correos»",
-    "Otras 20-25 empresas nuevas del Radar, con lo aprendido de la primera (qué asunto y qué oficio contestó más)."),
-  T("2027-01-12", "clientes", 10, "Envía 5 correos de la segunda tanda", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
+  T("2027-01-11", "clientes", 5, "Dile a Claude: «prepara la tercera tanda de correos»",
+    "Otras 20-25 empresas nuevas del Radar, con lo aprendido de las dos primeras (qué asunto y qué oficio contestó más)."),
+  T("2027-01-12", "clientes", 10, "Envía 5 correos de la tercera tanda", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
   T("2027-01-13", "clientes", 10, "Envía otros 5 correos", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
   T("2027-01-14", "clientes", 10, "Envía otros 5 correos", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
   T("2027-01-15", "clientes", 10, "Envía los últimos 5 correos", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
-  T("2027-01-14", "web", 15, "Pídete información para asociarte a FREMM o a la Cámara",
+  T("2027-01-14", "web", 15, "Pide información para asociarte a FREMM o a la Cámara",
     "FREMM (metal de Murcia) y la Cámara de Comercio tienen directorio de socios y eventos con empresas de la Región. Solo pedir información y condiciones; decides tú.", "https://www.fremm.es/"),
-  T("2027-01-20", "clientes", 10, "Recordatorio a los que no han contestado (2.ª tanda)",
-    "Dile a Claude «prepara los recordatorios de la segunda tanda» y envíalos desde Borradores."),
-  T("2027-01-21", "clientes", 20, "Llamadas a los que tienen teléfono (2.ª tanda)", "Como mucho 5, cortas. Lo que digan, al Radar."),
+  T("2027-01-20", "clientes", 10, "Recordatorio a los que no han contestado (3.ª tanda)",
+    "Dile a Claude «prepara los recordatorios de la tercera tanda» y envíalos desde Borradores."),
+  T("2027-01-21", "clientes", 20, "Llamadas a los que tienen teléfono (3.ª tanda)", "Como mucho 5, cortas. Lo que digan, al Radar."),
 
   // ── Final de enero
   T("2027-01-27", "instagram", 10, "Mira cómo va Instagram en el Radar", "Radar → Instagram → «Semana a semana».", "https://radar-tiendas.vercel.app/instagram"),
