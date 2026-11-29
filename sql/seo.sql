@@ -384,3 +384,20 @@ alter table seo.ig_cola drop constraint if exists ig_cola_tipo_check;
 alter table seo.ig_cola add constraint ig_cola_tipo_check check (tipo in ('reel', 'noticia', 'carrusel', 'historia'));
 alter table seo.ig_cola add column if not exists datos jsonb;   -- historia: {plantilla, tema, ...}; carrusel: {imagenes: [url…]}
 alter table seo.ig_cola add column if not exists orden int;     -- orden de salida de las historias
+
+-- 2026-11-29 · Calendario de Juanky (apartado «Instagram y web» del panel de Juanky): lo que le toca hacer a ÉL cada día
+-- para captar clientes (Instagram, web, Google, correo). Lo que sale solo (reels, historias, agente) se lee de ig_plan/ig_cola.
+-- Las rutinas diarias se generan en código (src/lib/calendario.ts); al marcarlas se guardan aquí con su id fijo.
+create table if not exists seo.mis_tareas (
+  id text primary key,
+  fecha date not null,
+  area text not null check (area in ('instagram', 'web', 'google', 'clientes')),
+  titulo text not null,
+  detalle text,
+  enlace text,
+  minutos int,
+  hecho boolean not null default false,
+  hecho_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists mis_tareas_fecha on seo.mis_tareas (fecha);
