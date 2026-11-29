@@ -401,3 +401,20 @@ create table if not exists seo.mis_tareas (
   created_at timestamptz not null default now()
 );
 create index if not exists mis_tareas_fecha on seo.mis_tareas (fecha);
+
+-- 2026-11-29 · Plan de mejora de captación (panel de Juanky → «Instagram y web» → «Plan de mejora»): cada mejora con su porqué,
+-- pasos marcables (quién: tú / Claude / automático), cómo se mide, fecha de revisión y lo que salió. Cada cambio queda en seo.actions.
+create table if not exists seo.mejoras (
+  id text primary key,
+  orden int not null default 0,
+  area text not null,
+  titulo text not null,
+  por_que text not null,
+  medida text,
+  revisar date,
+  estado text not null default 'en_marcha' check (estado in ('en_marcha', 'hecha', 'funciona', 'no_funciona', 'aparcada')),
+  resultado text,
+  pasos jsonb not null default '[]',   -- [{texto, quien: 'tu'|'claude'|'auto', fecha?, hecho, hecho_at}]
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);

@@ -29,6 +29,8 @@ const PLAN = [
     "Ahora solo hay de 19:00 a 20:30 (viernes desde las 16:00) y un gerente decide por la mañana. Propuesta: martes y jueves de 9:00 a 13:00. Si te va bien, díselo a Claude («abre huecos de mañana en la reserva»).",
     "https://transformaconia.com/diagnostico/"),
 
+  T("2026-12-04", "web", 5, "Decide si quieres una llamada de 15 minutos además de la de 30",
+    "Para el que no quiere comprometer media hora con un desconocido: «llamada de 15 min» como primer paso. Si te parece, díselo a Claude y la pone en la reserva y en la web. (Plan de mejora: «Que sea fácil dar el primer paso».)"),
   // ── Semana 2 (7-12 → 11-12): hablar con empresas de verdad (correo 1:1)
   T("2026-12-07", "clientes", 5, "Dile a Claude: «prepara la tanda de correos 1:1»",
     "Unas 20-25 empresas de la Región verificadas (fuera las de otros países y los correos mal guardados). Correo de 4 líneas, sin precios: un problema de su oficio, el vídeo de 1 minuto y «te mando gratis por escrito qué automatizaría en tu empresa». Quedan como borradores en Gmail: Claude nunca envía nada."),
@@ -90,6 +92,8 @@ const PLAN = [
   T("2027-01-13", "clientes", 10, "Envía otros 5 correos", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
   T("2027-01-14", "clientes", 10, "Envía otros 5 correos", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
   T("2027-01-15", "clientes", 10, "Envía los últimos 5 correos", "Gmail → Borradores, por la mañana.", "https://mail.google.com/mail/u/0/#drafts"),
+  T("2027-01-12", "instagram", 10, "Pregunta al taller cliente si quiere salir en un reel en colaboración",
+    "Un reel de su caso (sin datos privados) publicado «en colaboración»: sale en su perfil y en el nuestro, y llega a sus seguidores. Si dice que sí, Claude lo prepara para su visto bueno. (Plan de mejora: «Publicaciones en colaboración».)"),
   T("2027-01-14", "web", 15, "Pide información para asociarte a FREMM o a la Cámara",
     "FREMM (metal de Murcia) y la Cámara de Comercio tienen directorio de socios y eventos con empresas de la Región. Solo pedir información y condiciones; decides tú.", "https://www.fremm.es/"),
   T("2027-01-20", "clientes", 10, "Recordatorio a los que no han contestado (3.ª tanda)",

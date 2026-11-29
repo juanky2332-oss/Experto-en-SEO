@@ -51,6 +51,9 @@ function rutinas(f: string, hayReel: Publicacion | undefined): Omit<Tarea, "hech
       titulo: `Mira que ha salido «${hayReel.titulo}» y contesta`,
       detalle: "Comprueba que se ve bien en el perfil. Durante la primera hora contesta los comentarios y mensajes que lleguen: es cuando más ayuda a que Instagram lo enseñe." });
   }
+  if (laborable && d === 1) out.push({ id: `r-${f}-numeros`, area: "web", hora: null, minutos: 5, rutina: true, enlace: null,
+    titulo: "Mira «Cómo vamos» (pestaña de arriba)",
+    detalle: "Los números de la semana pasada con su objetivo: reels, web, conversaciones y citas. Si algo está en rojo dos semanas seguidas, díselo a Claude." });
   if (laborable && d === 2 && f >= "2026-12-15") out.push({ id: `r-${f}-google`, area: "google", hora: null, minutos: 10, rutina: true, enlace: "https://business.google.com/",
     titulo: "Publica una novedad en la ficha de Google",
     detalle: "Una frase sobre el reel de la semana (o un problema que resolvemos) + la portada + botón «Reservar» al diagnóstico. Sin precios." });
