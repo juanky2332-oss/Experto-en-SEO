@@ -5,7 +5,6 @@ import { subir } from "@/lib/redes";
 import { json, MODELO_RAPIDO } from "@/lib/ai";
 import { getRitmo, toca, tocaReel, proximos, bonita, DIA_SEMANA } from "@/lib/ritmo";
 import { noticiaDelDia, recolocarAtrasadas, coberturaHistorias } from "@/lib/ig-noticia";
-import { conversacionesDelDia } from "@/lib/ig-conversaciones";
 
 // Instagram en automático (decidido el 26-10-2026: «hazlo tú y dame el informe después»; el 27-10: cada 3 días y
 // a Telegram SOLO si ha pasado algo, ver src/lib/ritmo.ts).
@@ -177,8 +176,8 @@ type Movil = { id: number; tipo: string; cuenta: string; url: string; texto: str
 
 export async function tarde() {
   if ((await getRitmo()).pausas.instagram) return { ok: true, pausa: true };
-  // 19-11-2026: «Para escribir hoy» → hasta 3 empresas interesadas con su mensaje sugerido (los manda él desde el móvil)
-  if (DIA_SEMANA(hoy()) <= 5) await conversacionesDelDia().catch((e) => console.error("conversaciones", e));
+  // 04-12-2026: quitado «Para escribir hoy» (las 3 empresas con mensaje sugerido) a petición suya: «no los necesito».
+  // El código sigue en lib/ig-conversaciones.ts por si algún día lo quiere de vuelta.
   // el reel ya no se intenta aquí: sale a las 21:00 (reelNoche)
   const l = await sql<Movil[]>`select id, tipo, cuenta, url, texto from seo.ig_movil where fecha = ${hoy()} and not hecho
     and (reclamada_at is null or reclamada_at < now() - interval '60 minutes') order by orden`;

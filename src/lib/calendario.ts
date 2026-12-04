@@ -41,9 +41,7 @@ function rutinas(f: string, hayReel: Publicacion | undefined): Omit<Tarea, "hech
   const d = diaSemana(f);
   const out: Omit<Tarea, "hecho" | "hechoAt" | "origen">[] = [];
   const laborable = d >= 1 && d <= 5 && !FESTIVOS[f];
-  if (laborable) out.push({ id: `r-${f}-mensajes`, area: "clientes", hora: "19:00", minutos: 10, rutina: true, enlace: null,
-    titulo: "Escribe a las empresas de «Para escribir hoy»",
-    detalle: "Te llegan a Telegram a las 19:00 (hasta 3, con el mensaje sugerido). Mándalos tú desde Instagram, retocándolos a tu manera. Si no llega ninguna, nada que hacer." });
+  // 04-12-2026: sin la rutina «Para escribir hoy» (ya no se manda a Telegram).
   if (hayReel) {
     const [h, m] = hayReel.hora.split(":").map(Number);
     const despues = `${String(h).padStart(2, "0")}:${String(m + 5).padStart(2, "0")}`;
