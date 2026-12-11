@@ -77,6 +77,13 @@ export function reglasFijas(texto: string, tipo: string): string[] {
   // los vídeos de Flownexion no van como reel (0-2 visualizaciones): por historias y en la web
   if (tipo === "reel" && /flownexion/i.test(texto)) p.push("Reel de un colaborador (Flownexion): va por historias con enlace, no como reel");
   if (texto.length > 2200) p.push("Más de 2.200 caracteres");
+  // 11-12-2026 (dueño: «cualquier publicación… profesional, que se lea bien, que no sea costoso de leer, que no sea tanto texto»):
+  // reels y carruseles cortos: gancho + 3 puntos con icono + llamada + hashtags (ESTILO-CUENTA «Textos»)
+  if (tipo === "reel" || tipo === "carrusel") {
+    const cuerpo = texto.replace(/#[\p{L}\p{N}_]+/gu, "").trim();
+    if (cuerpo.length > 600) p.push(`Texto demasiado largo (${cuerpo.length} caracteres sin hashtags; máximo 600: gancho + 3 puntos con icono + llamada)`);
+    if (/(^|\n)\s*[—–-]\s/.test(cuerpo)) p.push("Listas con guiones «—»: cada punto empieza por un icono");
+  }
   // 09-11-2026: «sale al final muchas veces Transforma con IA». La cuenta ya se llama así y el vídeo lleva la firma:
   // como mucho UNA mención de la marca o el dominio en el texto (hashtags aparte).
   const marca = (texto.replace(/#[\p{L}\p{N}_]+/gu, "").match(/transforma\s*con\s*ia|transformaconia/gi) ?? []).length;
@@ -186,7 +193,7 @@ export async function revisarTexto(
           "Marca repetitivo=true solo si el texto nuevo repite claramente lo de las anteriores: el mismo tipo de gancho de arranque (p. ej. otra pregunta «¿Sabes…?» tras varias), la misma estructura (gancho + lista con emojis + «👇»), la misma llamada a la acción final que las 2 últimas, o los mismos emojis. " +
           "Si es repetitivo, reescríbelo cambiando SOLO la forma: otro tipo de gancho (una afirmación rotunda, una situación concreta del taller, un «Ejemplo:», un antes/después), otra estructura y otra llamada a la acción de esta lista, la que no se haya usado en las 2 últimas: " +
           "«Pruébalo gratis 14 días: enlace en el perfil» (solo si habla de IndunexIA Gestión o Documentos) · «Pide tu diagnóstico gratis (enlace en el perfil)» ·«Guárdalo para cuando lo necesites» · «Cuéntanos en comentarios cómo lo hacéis vosotros» · «Mándaselo a quien lleva los papeles en tu empresa» · «Te lo enviamos por escrito: enlace en el perfil». " +
-          "Reglas: castellano de España natural, como se habla en Murcia; cercano y profesional; mismos datos, precios, cifras y nombres que el original (no inventes nada ni quites un precio); 3-5 hashtags específicos al final; 0-4 emojis; nada de «demo gratis»; nunca nombres de herramientas internas; no firmes con el nombre de la marca ni repitas el dominio (la cuenta ya se llama así y el vídeo lleva la firma); el diagnóstico siempre gratis y por escrito, dicho en positivo. " +
+          "Reglas: castellano de España natural, como se habla en Murcia; cercano y profesional; mismos datos, precios, cifras y nombres que el original (no inventes nada ni quites un precio); formato fijo y corto (máximo 600 caracteres sin hashtags): gancho de una línea con un emoji, como mucho 3 puntos cortos de una línea que empiezan por un icono (nunca guiones «—»), una nota de una línea si hace falta y la llamada; nada de párrafos largos; 5 hashtags específicos al final; nada de «demo gratis»; nunca nombres de herramientas internas; no firmes con el nombre de la marca ni repitas el dominio (la cuenta ya se llama así y el vídeo lleva la firma); el diagnóstico siempre gratis y por escrito, dicho en positivo. " +
           "Si no es repetitivo, devuelve el texto original tal cual.",
         usuario: `${fallo ? `TU VERSIÓN ANTERIOR NO VALÍA: ${fallo}. Corrígelo.\n\n` : ""}${obligatorio.length ? `REPETICIONES DETECTADAS (tienes que corregirlas: repetitivo=true y reescríbelo):\n- ${obligatorio.join("\n- ")}\n\n` : ""}TEXTO NUEVO (${tipo}):\n${original}\n\nÚLTIMAS PUBLICACIONES (de la más reciente a la más antigua):\n${recientes.map((t, i) => `--- ${i + 1}\n${t.slice(0, 700)}`).join("\n")}`,
         esquema: {
