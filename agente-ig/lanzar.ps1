@@ -24,7 +24,9 @@ try {
     # 19-11-2026: si el PC se enciende tarde y hoy no se ha hecho nada, se hace igual (hasta las 22:30): la lista del móvil
     # de las 19:00 sale vacía cuando el ordenador ha estado apagado, así que no hay nada con lo que pisarse
     $hoy = node n8n/ig-plan.mjs hoy --tarde | Out-String
-    if ((Get-Date).Hour -ge 22 -or $hoy -notmatch 'buscar_lista') { "$(Get-Date -Format s) fuera de hora" | Out-File -Append $log; exit 0 }
+    # 08-12-2026: desde los grupos del Radar (20-11) la lista llega como "grupo", no como "buscar_lista": antes solo se
+    # miraba "buscar_lista" y el arranque tardío decía siempre «fuera de hora» (07 y 08-12 sin hacer)
+    if ((Get-Date).Hour -ge 22 -or $hoy -notmatch '"(buscar_lista|grupo)"') { "$(Get-Date -Format s) fuera de hora" | Out-File -Append $log; exit 0 }
     $corte = (Get-Date).Date.AddHours(22).AddMinutes(30)
     "$(Get-Date -Format s) encendido tarde y sin hacer: lo hago ahora" | Out-File -Append $log
   } else {
@@ -38,6 +40,7 @@ try {
   $p = Start-Process -FilePath "$env:USERPROFILE\.local\bin\claude.exe" -NoNewWindow -PassThru `
     -ArgumentList @('-p', ('"' + $prompt.Replace('"', '\"') + '"'), '--allowedTools', ('"' + $tools + '"'), '--max-turns', '200') `
     -RedirectStandardOutput $salida -RedirectStandardError ($salida + '.err')
+  $null = $p.Handle  # sin esto, ExitCode sale vacío al terminar («terminado (código )»)
   $segundos = [int]($corte - (Get-Date)).TotalSeconds
   if (-not $p.WaitForExit($segundos * 1000)) {
     Stop-Process -Id $p.Id -Force
@@ -45,6 +48,12 @@ try {
     node n8n/ig-plan.mjs hecho "Me he quedado sin tiempo en el ordenador; lo que falte te llega a las 19:00 en la lista del móvil." | Out-Null
   }
   "$(Get-Date -Format s) terminado (código $($p.ExitCode))" | Out-File -Append $log
+  # 08-12-2026: del 01 al 03-12 Claude no pudo entrar (sesión caducada) y nadie se enteró: ahora queda dicho en el informe del día
+  $err = Get-Content -Raw -ErrorAction SilentlyContinue ($salida + '.err')
+  if ($err -match 'Failed to authenticate|auth login|setup-token') {
+    "$(Get-Date -Format s) SESIÓN DE CLAUDE CADUCADA" | Out-File -Append $log
+    node n8n/ig-plan.mjs hecho "PARADO: el ordenador no ha podido entrar en Claude (sesión caducada). Hay que abrir una terminal y hacer «claude auth login»; hoy no se ha hecho nada en Instagram." | Out-Null
+  }
 } finally {
   $candado.ReleaseMutex()
 }

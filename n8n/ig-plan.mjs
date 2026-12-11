@@ -120,7 +120,8 @@ if (cmd === 'cargar') {
     grupo = await sql`select id, cuenta, nombre, provincia, sector, puntos, motivo, grupo, fecha::text from seo.ig_objetivos
       where estado = 'pendiente' and fecha <= ${hoy()}::date order by fecha, orden limit ${faltan.seguir}`;
   } catch { /* sin tabla todavía */ }
-  const enHora = plan && (hora < 17 || tardeSinNada);
+  // 09-12-2026: antes era hora < 17 y la tanda de las 17:00 (la que rescata lo de mediodía) salía siempre «nada pendiente»
+  const enHora = plan && (hora < 18 || tardeSinNada);
   const buscar = enHora && (faltan.seguir || faltan.comentar);
   const r = {
     fecha: hoy(), megusta: VOL.megusta, ...(l.length ? { tareas: l } : {}),
