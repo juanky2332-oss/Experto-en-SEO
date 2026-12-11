@@ -34,7 +34,7 @@ Dicho por el dueño el 07-11: la voz se nota de IA y hay que entrar por los ojos
 ## Textos
 - Castellano de aquí, natural, cercano y profesional. Decir «empresas» (nada de términos de nicho repetidos).
 - Ganchos que se turnan: afirmación rotunda · situación concreta del taller · «Ejemplo:» con números marcados como ejemplo · antes/después · pregunta (como mucho 1 de cada 3).
-- Llamadas a la acción que se turnan (nunca la misma que en las 2 anteriores): diagnóstico gratis por escrito · «Guárdalo para cuando lo necesites» · «Cuéntanos en comentarios…» · «Mándaselo a quien lleva los papeles» · «Te lo enviamos por escrito: enlace en el perfil».
+- Llamadas a la acción que se turnan (nunca la misma que en las 2 anteriores): **«Pruébalo gratis 14 días: enlace en el perfil» (lo de Gestión y Documentos, desde el 11-12-2026; ver GUIA-CONTENIDO «★ Prueba gratis 14 días»)** · diagnóstico gratis por escrito · «Guárdalo para cuando lo necesites» · «Cuéntanos en comentarios…» · «Mándaselo a quien lleva los papeles» · «Te lo enviamos por escrito: enlace en el perfil».
 - 3-5 hashtags específicos al final y terminar con un espacio (si no, Instagram autocompleta el último).
 - Nunca: «demo gratis», Flownexion sin #publi (ver «Reorganización 15-11-2026»), herramientas internas por su marca, «solo por escrito» o «sin llamadas», «para el metal», que cumplimos Verifactu, cifras, clientes o testimonios inventados.
 
@@ -102,11 +102,11 @@ La web pasó a un lenguaje realista (fotos de cine de taller, piezas y máquinas
 Dijo: «los últimos vídeos me gustan mucho más que los primeros… tienen que ser así, incluso las publicaciones y las historias, así de animadas, de profesional, con la mascota; producto y servicio a la vez».
 - **Se borraron 18 publicaciones** de estilo antiguo (portadas de logo, noticias del blog, carruseles claros). Quedaron los 3 reels con Tuerqui y entraron los Demo. Copia completa en `_backups/ig-2026-11-14-antes-limpieza/` (vídeo/imagen + texto); en la app siguen 30 días en «Eliminado recientemente».
 - **Manda el formato Demo** para todo lo nuevo del feed: app real en el móvil + titular corto con una palabra en degradado + Tuerqui + cierre con Tuerqui grande y «Diagnóstico gratis». Gancho sin plano: `"cartas": [...]` (papeles que caen). Cierre de otro producto: `"marca": "Asistente *IA*"`.
-- **Portadas**: composición `PortadaDemo` (titular a partir de y=320 y Tuerqui en el centro: la cuadrícula del perfil recorta la portada a 3:4, del y=240 al y=1680). Nunca la primera imagen del vídeo, que se corta arriba.
+- **Portadas (regla desde el 11-12-2026): siempre `PortadaDemo` con Tuerqui, nunca caras.** Titular a partir de y=320 y Tuerqui en el centro (la cuadrícula del perfil recorta la portada a 3:4, del y=240 al y=1680), con el color de la app (`color`: Gestión morado, Documentos azul, Presupuestos naranja, Asistente verde). Aunque el reel arranque con una persona real, la portada es Tuerqui. Nunca la primera imagen del vídeo. Se sirven en demo.transformaconia.com/ig/portadas-tuerqui/ (el control de calidad rechaza otras).
 - **Cuadrícula oscura siempre**: nada de tema claro en el feed (la comparativa clara «Excel vs» se descartó).
 - **Noticias del blog: SOLO historias**, nunca en el feed (llegaban a 0-3 cuentas y rompían la cuadrícula). Cambiado en `src/lib/redes.ts`.
 - **Historias animadas**: el aviso de cada vídeo nuevo es un trozo del propio reel con el letrero «▶ Vídeo nuevo en el perfil» (`HistoriaDemo`, salida en `FABRICA DE VIDEOS/salida/instagram/historias-demo/`, servidas en demo.transformaconia.com/ig/historias/). Se enlaza poniendo `datos.historia_video` en el reel de la cola. El banco de historias también va en vídeo.
-- **Destacadas**: portadas `DestacadaTuerqui` (Tuerqui en círculo oscuro) en demo.transformaconia.com/ig/destacadas-tuerqui/; las crea él desde la app.
+- **Destacadas**: portadas `DestacadaTuerqui` (Tuerqui en círculo oscuro) en demo.transformaconia.com/ig/destacadas-tuerqui/; las crea él desde la app. Desde el 11-12-2026: «Prueba gratis», «Gestión», «Documentos» y «Presupuestos».
 
 ## Qué es la cuenta y qué publicamos (15-11-2026, palabras del dueño)
 «Una página de empresa que automatiza y hace consultoría a talleres e industria sobre todo, pero también a todos los sectores que se pueda, y que te va informando de apps nuevas que vea en el mercado, de sus apps y de todo lo que pueda dar valor al seguidor. No solo promocionar a saco.»

@@ -6,10 +6,22 @@ Versión 2.0 · 19-11-2026 · acordada con Juan Carlos tras el estudio de la cue
 
 ---
 
+## ★ Prueba gratis 14 días (desde el 11-12-2026, manda sobre todo lo de abajo)
+- **Destino principal de la cuenta: `https://transformaconia.com/prueba/`** (prueba gratis de 14 días de **IndunexIA Gestión** e **IndunexIA Documentos**; sin tarjeta, sin instalar nada, hecho en Murcia). El diagnóstico gratis pasa a ser la opción secundaria (servicios a medida, asistente, automatización).
+- **Cierres:**
+  - Gestión, albaranes, facturas, cobros y Documentos → en la voz y en pantalla «Indunexia. Pruébalo gratis 14 días: tienes el enlace en el perfil»; en el texto «👉 Pruébalo gratis 14 días: enlace en el perfil. Sin tarjeta y sin instalar nada.» (toma maestra `FABRICA DE VIDEOS/videos/demo/_voz/cierre-prueba.wav`, script `scripts/cierre-prueba.mjs`).
+  - Presupuestos (IndunexIA Presupuestos, todavía sin prueba) → «Comenta PRESUPUESTOS y te aviso».
+  - Asistente, automatización y servicios a medida → diagnóstico gratis, como hasta ahora.
+- **Nunca** se habla del gasto ni de topes de la IA: ni «céntimos», ni «límite de IA», ni «uso limitado» (`ig-calidad` lo rechaza).
+- **Portadas: siempre `PortadaDemo` con Tuerqui en el centro, nunca caras de personas**, un color por app (Gestión morado, Documentos azul, Presupuestos naranja, Asistente verde). Se sirven en `demo.transformaconia.com/ig/portadas-tuerqui/`; `ig-calidad` rechaza un reel con otra portada.
+- **Bio** (la pone él desde el móvil): «🔩 Programas con IA para talleres e industria / 🎁 Pruébalos gratis 14 días / 📍 Murcia · toda España / 👇 Prueba gratis». Enlace: `https://transformaconia.com/prueba/?utm_source=instagram&utm_medium=bio` (título «Prueba gratis 14 días»); segundo enlace: `/enlaces/`.
+- **Destacadas:** «Prueba gratis», «Gestión», «Documentos» y «Presupuestos», con portadas `DestacadaTuerqui`.
+- **Relanzamiento el 7-1-2027:** 3 reels de la prueba, fijados arriba del perfil.
+
 ## 0. La idea que manda
 - **El 98 % de quien nos ve NO nos sigue** (357 de 363 cuentas en 30 días). Nos ven porque **Instagram nos recomienda**, no por los seguidores ni por los hashtags.
 - Instagram recomienda lo que **se ve entero, se guarda y se comparte**. Todo lo de esta guía va a eso.
-- Objetivo de la cuenta: que **empresas e industria de la Región de Murcia** nos vean, confíen y pidan el **diagnóstico gratis**. Nada de vender en frío.
+- Objetivo de la cuenta: que **empresas e industria de la Región de Murcia** nos vean, confíen y **prueben gratis 14 días** nuestras apps (o pidan el diagnóstico gratis para lo que va a medida). Nada de vender en frío.
 - **Lo que de verdad cuenta (desde 19-11-2026): conversaciones y citas**, no los «me gusta». Punto de partida (30 días): 471 visualizaciones, 59 visitas a la web desde Instagram, 4 llegaron a /contacto/ y **0 contactos ni citas**. Todo lo de esta guía empuja a la sección 11 («Del interés a la cita»).
 - **Sin cara (decidido el 19-11-2026):** Juan Carlos no sale en nada. La cara de la marca es **Tuerqui**; la confianza se gana con demos reales, trucos útiles, cercanía en los mensajes y, cuando los haya, casos con permiso.
 
@@ -36,7 +48,7 @@ Versión 2.0 · 19-11-2026 · acordada con Juan Carlos tras el estudio de la cue
 - **Arranque de los reels (desde 22-11-2026)**: todos empiezan con un «Oye, tú…». Tuerqui saluda, la etiqueta va arriba y luego el gancho del vídeo. Lo normal es «Oye, tú: esto te interesa»; «Oye, tú, el del taller: esto va por ti» solo de vez en cuando, en vídeos de taller. Voz de audio de WhatsApp entre colegas (natural, rápida, nada de locutor ni de «¡Ojo!»), «inteligencia artificial» dicho entero y Tuerqui con movimiento suave, casi quieto en el cierre.
 - **Cierre SIEMPRE directo (desde 19-11-2026)**, justo antes de los hashtags: «👉 ¿Lo quieres en tu empresa? Escríbenos «PALABRA» por mensaje o reserva tu diagnóstico gratis de 30 min (enlace en el perfil).» La **PALABRA** es distinta en cada pieza (WEB, FACTURAS, PIEZA, MES, PLANO, ALBARANES…): así se sabe qué publicación trae cada conversación. Una pregunta para comentar puede ir antes (da conversación), pero el cierre directo no se quita. Modelo: `n8n/ig-cta-directo-2026-11.mjs`.
 - Enlaces: en el pie NO se pueden pulsar → «enlace en el perfil» o historia con sticker.
-- **La bio** (la cambia él a mano; la API no deja): nombre «Transforma con IA | Automatización industria»; texto (máx. 150 caracteres; esta tiene 142, en 4 líneas): «🔩 Quitamos papeles a talleres e industria: facturas, presupuestos y albaranes / 🤖 Con Tuerqui / 📍 Murcia · toda España / 👇 Diagnóstico gratis 30 min». Enlace principal: `https://transformaconia.com/diagnostico/?utm_source=instagram&utm_medium=bio` (título «Diagnóstico gratis 30 min»); segundo enlace: `/enlaces/`.
+- **La bio** (desde el 11-12-2026 manda la de «★ Prueba gratis 14 días», arriba; esta es la anterior) (la cambia él a mano; la API no deja): nombre «Transforma con IA | Automatización industria»; texto (máx. 150 caracteres; esta tiene 142, en 4 líneas): «🔩 Quitamos papeles a talleres e industria: facturas, presupuestos y albaranes / 🤖 Con Tuerqui / 📍 Murcia · toda España / 👇 Diagnóstico gratis 30 min». Enlace principal: `https://transformaconia.com/diagnostico/?utm_source=instagram&utm_medium=bio` (título «Diagnóstico gratis 30 min»); segundo enlace: `/enlaces/`.
 
 ## 4. Hashtags (máximo 5, siempre con sentido)
 - **1 grande del tema**: #inteligenciaartificial · #emprendedores · #pymes · #autonomos

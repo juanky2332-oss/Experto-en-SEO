@@ -10,8 +10,14 @@ import { json, MODELO } from "@/lib/ai";
 
 const PROHIBIDO: [RegExp, string][] = [
   [
-    /demo gratis|pru[eé]ba(lo|la|nos)\b/i,
-    "«demo gratis / pruébalo» (el gancho es el diagnóstico gratis)",
+    // 11-12-2026: la prueba gratis de 14 días (Gestión y Documentos) es la llamada principal; «demo gratis» o un «pruébalo» suelto, no
+    /demo gratis|pru[eé]ba(lo|la|nos)\b(?![^.\n]{0,30}14 d[ií]as)/i,
+    "«demo gratis» o un «pruébalo» suelto (se dice «Pruébalo gratis 14 días»)",
+  ],
+  // 11-12-2026: el gasto o los topes de la IA no se cuentan nunca en público
+  [
+    /c[eé]ntimos?\b|l[ií]mites? (de|del) (uso de (la )?)?(IA|inteligencia artificial)|topes? (de|del) (uso de (la )?)?(IA|inteligencia artificial)|uso limitado/i,
+    "céntimos o límites de uso de la IA (no se anuncian nunca)",
   ],
   // clientes, casos o resultados que no se pueden demostrar (no inventar: CLAUDE.md)
   [
@@ -130,13 +136,20 @@ export type Revision = {
   nota?: string;
 };
 
+/** 11-12-2026: portadas de reel siempre PortadaDemo con Tuerqui (nunca caras de personas). Las buenas viven en /ig/portadas-tuerqui/. */
+export function portadaSinCaras(tipo: string, portada?: string | null): string[] {
+  if (tipo !== "reel" || !portada) return [];
+  return /\/ig\/portadas-tuerqui\//.test(portada) ? [] : ["Portada que no es la de Tuerqui (PortadaDemo en /ig/portadas-tuerqui/): puede llevar caras de personas"];
+}
+
 export async function revisarTexto(
   texto: string,
   tipo: string,
   recientes: string[],
+  portada?: string | null,
 ): Promise<Revision> {
   const original = pulir(texto);
-  const problemas = reglasFijas(original, tipo);
+  const problemas = [...reglasFijas(original, tipo), ...portadaSinCaras(tipo, portada)];
   if (problemas.length)
     return { ok: false, texto: original, cambios: [], problemas };
   if (!recientes.length || tipo === "historia")
@@ -167,7 +180,7 @@ export async function revisarTexto(
           "Te paso el texto que se va a publicar y los de las últimas publicaciones. Tu trabajo: que la cuenta NO se vea repetitiva. " +
           "Marca repetitivo=true solo si el texto nuevo repite claramente lo de las anteriores: el mismo tipo de gancho de arranque (p. ej. otra pregunta «¿Sabes…?» tras varias), la misma estructura (gancho + lista con emojis + «👇»), la misma llamada a la acción final que las 2 últimas, o los mismos emojis. " +
           "Si es repetitivo, reescríbelo cambiando SOLO la forma: otro tipo de gancho (una afirmación rotunda, una situación concreta del taller, un «Ejemplo:», un antes/después), otra estructura y otra llamada a la acción de esta lista, la que no se haya usado en las 2 últimas: " +
-          "«Pide tu diagnóstico gratis (enlace en el perfil)» ·«Guárdalo para cuando lo necesites» · «Cuéntanos en comentarios cómo lo hacéis vosotros» · «Mándaselo a quien lleva los papeles en tu empresa» · «Te lo enviamos por escrito: enlace en el perfil». " +
+          "«Pruébalo gratis 14 días: enlace en el perfil» (solo si habla de IndunexIA Gestión o Documentos) · «Pide tu diagnóstico gratis (enlace en el perfil)» ·«Guárdalo para cuando lo necesites» · «Cuéntanos en comentarios cómo lo hacéis vosotros» · «Mándaselo a quien lleva los papeles en tu empresa» · «Te lo enviamos por escrito: enlace en el perfil». " +
           "Reglas: castellano de España natural, como se habla en Murcia; cercano y profesional; mismos datos, precios, cifras y nombres que el original (no inventes nada ni quites un precio); 3-5 hashtags específicos al final; 0-4 emojis; nada de «demo gratis»; nunca nombres de herramientas internas; no firmes con el nombre de la marca ni repitas el dominio (la cuenta ya se llama así y el vídeo lleva la firma); el diagnóstico siempre gratis y por escrito, dicho en positivo. " +
           "Si no es repetitivo, devuelve el texto original tal cual.",
         usuario: `${fallo ? `TU VERSIÓN ANTERIOR NO VALÍA: ${fallo}. Corrígelo.\n\n` : ""}${obligatorio.length ? `REPETICIONES DETECTADAS (tienes que corregirlas: repetitivo=true y reescríbelo):\n- ${obligatorio.join("\n- ")}\n\n` : ""}TEXTO NUEVO (${tipo}):\n${original}\n\nÚLTIMAS PUBLICACIONES (de la más reciente a la más antigua):\n${recientes.map((t, i) => `--- ${i + 1}\n${t.slice(0, 700)}`).join("\n")}`,

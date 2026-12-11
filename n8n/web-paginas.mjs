@@ -12,6 +12,12 @@ const IMG = JSON.parse(fs.readFileSync(new URL('./web-capturas.json', import.met
 // Demo del programa. Cuando exista el registro DNS (demo.transformaconia.com con certificado), cambiar SOLO esta constante.
 const DEMO_URL = 'https://demo.transformaconia.com/';
 const DEMO_TXT = 'Ver IndunexIA Gestión por dentro';
+// Prueba gratis de 14 días (11-12-2026): solo IndunexIA Gestión y Documentos. Nunca anunciar topes de uso de la IA.
+const PRUEBA = '/prueba/';
+const PRUEBA_TXT = 'Pruébalo gratis 14 días';
+const PRUEBA_SUB = 'Sin tarjeta · Sin instalar nada · Hecho en Murcia';
+const PRUEBA_ERP = (app, medio) => `https://erp.transformaconia.com/prueba?${app ? `app=${app}&amp;` : ''}utm_source=web&amp;utm_medium=${medio}&amp;utm_campaign=prueba14`;
+const AVISO = (que) => `/contacto/?motivo=${encodeURIComponent('Avísame cuando esté ' + que)}`;
 const H = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ICONS = {
@@ -396,9 +402,8 @@ const CINTA_HOME = `<section class="tc-cinta" aria-label="Qué automatizamos"><p
 ${cintaFila(['Facturas de proveedor', 'Albaranes', 'Pedidos por correo', 'Planos en PDF', 'Presupuestos', 'Partes de trabajo', 'Hojas de cálculo', 'Peticiones de oferta'])}
 ${cintaFila(['Leer y apuntar', 'Comparar precios', 'Avisar de vencimientos', 'Calcular costes', 'Ordenar en tu ERP', 'Responder clientes', 'Preparar informes', 'Controlar stock'], true)}
 </section>`;
-const DEMOS_HOME = `<section class="tc-sec tc-sec--fotos" id="demos"><div class="tc-wrap">${head('Pruébalo tú', 'Míralo funcionando antes de hablar con nadie', 'Programas reales con datos de ejemplo. Ábrelos y prueba: sin registrarte y sin dejar tus datos.')}
-<div class="tc-grid tc-grid--3">${DEMOS.map(([t, p, img, demo, dtxt, pag, ptxt]) => `<article class="tc-demo tc-reveal"><a class="tc-demo__img" href="${demo}" target="_blank" rel="noopener" aria-label="${dtxt} (se abre en otra pestaña)"><span class="tc-shot__bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="${img}" alt="${t}: captura del programa con datos ficticios" width="960" height="600" loading="lazy" decoding="async"><span class="tc-demo__tag">Datos ficticios</span></a>
-<div class="tc-demo__txt"><h3>${t}</h3><p>${p}</p><div class="tc-btns"><a class="tc-btn" href="${demo}" target="_blank" rel="noopener">${dtxt} ${ARROW}</a></div><a class="tc-link" href="${pag}">${ptxt}</a></div></article>`).join('')}</div></div></section>`;
+// 11-12-2026: las demos abiertas dejan paso a un vídeo y a la prueba gratis de 14 días (Gestión y Documentos)
+const DEMOS_HOME = sec(`${head('Pruébalo tú', 'Míralo funcionando y pruébalo 14 días gratis', 'IndunexIA Gestión e IndunexIA Documentos, con tu empresa y sin compromiso. Entras al momento con datos de ejemplo para verlo todo funcionando.')}<div class="tc-split tc-split--center"><div class="tc-prose tc-reveal" style="gap:18px">${eyebrow('Prueba gratis 14 días')}<h3 style="font-size:clamp(1.4rem,2.6vw,2rem);margin:0">Del presupuesto a la factura, en un solo programa</h3>${list(['Presupuestos con tu margen, albaranes firmados en el móvil y facturas en un clic', 'Cobros pendientes y vencidas de un vistazo', 'Facturas y albaranes de proveedor leídos y ordenados solos', 'Tuerqui, tu asistente, te prepara documentos y correos'])}<div class="tc-btns">${btn(PRUEBA, PRUEBA_TXT)}</div><p class="tc-nota" style="margin:0">${PRUEBA_SUB}</p></div>${movilVideo('erp', 'Vídeo: un trabajo completo en IndunexIA Gestión con datos de ejemplo')}</div>`, 'tc-sec--fotos', 'demos');
 // 17-11-2026: tiendas online (con Flownexion) dentro de Soluciones, con su vídeo comentado por Tuerqui (horizontal, con sonido)
 const VIDEO_TIENDA = (aria) => `<div style="border-radius:20px;padding:6px;background:#070d14;box-shadow:0 0 0 1px #ffffff1f,0 40px 90px -30px #3d7bff,0 0 60px -20px #a11cf0"><video controls playsinline preload="none" poster="https://demo.transformaconia.com/web/colaboradores/flownexion-tienda-web.webp?v=3" width="1280" height="720" style="display:block;width:100%;height:auto;border-radius:15px;background:#000" aria-label="${aria}"><source src="https://demo.transformaconia.com/web/colaboradores/flownexion-tienda-web.mp4?v=3" type="video/mp4"></video></div>`;
 const TIENDA_HOME = `<div class="tc-split tc-split--center tc-reveal" style="margin-top:clamp(32px,5vw,56px)"><div class="tc-prose" style="gap:14px"><span class="tc-eyebrow">Tiendas online · con Flownexion</span><h3 style="font-size:clamp(1.4rem,2.6vw,2rem);margin:0">Tu tienda online en piloto automático</h3><p>Importa los productos del proveedor, prepara cada ficha con IA (título, descripción, SEO e imagen) y mantiene precio y stock al día. Para WooCommerce, PrestaShop y Shopify, de la mano de nuestro partner Flownexion.</p><a class="tc-link" href="/colaboraciones/flownexion/">Ver cómo funciona</a></div>${VIDEO_TIENDA('Vídeo: automatización de tiendas online de Flownexion, comentada por Tuerqui')}</div>`;
@@ -432,8 +437,8 @@ P['transforma-con-ia'] = {
   <span class="tc-live"><i></i>Expertos en IA de Murcia · más de 2&nbsp;años · Industria en toda España</span>
   <h1 class="tc-h1-home"><span>IA y automatización para</span> <span class="tc-grad tc-shine">empresas industriales</span></h1>
   <p class="tc-lead">Quitamos el trabajo repetitivo de tu taller o empresa: documentos que se leen solos, presupuestos en minutos y datos conectados con tu ERP.<span class="tc-lead__mas"> Desde Murcia, por videollamada, para toda España.</span></p>
-  <div class="tc-btns"><a class="tc-btn tc-btn--pill" href="/contacto/">${DOC_ICO}Pide tu diagnóstico gratis ${ARROW}</a></div>
-  <ul class="tc-proof"><li><span><b>Diagnóstico por escrito</b> en 48&nbsp;h · <b>Piloto con tus datos</b> · <a class="tc-link" href="#calculadora">Haz la cuenta →</a></span></li></ul>
+  <div class="tc-btns"><a class="tc-btn tc-btn--pill" href="${PRUEBA}">Prueba IndunexIA gratis 14 días ${ARROW}</a><a class="tc-btn tc-btn--pill tc-btn--ghost" href="/contacto/">${DOC_ICO}Pide tu diagnóstico gratis</a></div>
+  <ul class="tc-proof tc-proof--prueba"><li><i aria-hidden="true">✓</i><span><b>IndunexIA Gestión</b> · presupuestos, albaranes, facturas y cobros</span></li><li><i aria-hidden="true">✓</i><span><b>IndunexIA Documentos</b> · las facturas de tus proveedores, leídas solas</span></li><li class="tc-proof__sub"><span>${PRUEBA_SUB} · <a class="tc-link" href="#calculadora">Haz la cuenta →</a></span></li></ul>
 </div></div></header>
 <section class="tc-story" id="como-trabajamos" aria-labelledby="tc-story-h" data-paso="0"><span class="tc-story__ancla" style="--k:0" aria-hidden="true"></span><span class="tc-story__ancla" style="--k:1" aria-hidden="true"></span><span class="tc-story__ancla" style="--k:2" aria-hidden="true"></span><div class="tc-story__pin"><div class="tc-wrap tc-story__grid">
   <div class="tc-story__txt">
@@ -442,7 +447,7 @@ P['transforma-con-ia'] = {
     <ol class="tc-story__steps">
       <li data-paso="0"><span class="tc-story__n">01</span><h3>Conectamos <span class="tc-hl">lo que ya usas</span></h3><p>Correo, carpetas, hojas de cálculo y tu ERP pasan a trabajar juntos. Sin cambiar de programa ni tu forma de trabajar.</p></li>
       <li data-paso="2"><span class="tc-story__n">02</span><h3>La IA <span class="tc-hl">lee cada documento</span></h3><p>Facturas, albaranes y pedidos: proveedor, fecha, importe e IVA en segundos. Nadie los vuelve a teclear.</p></li>
-      <li data-paso="4"><span class="tc-story__n">03</span><h3>Todo, <span class="tc-hl">ordenado en tu ERP</span></h3><p>Los datos llegan a tu programa de gestión, vinculados entre sí y listos para revisar. Tu equipo solo valida.</p><a class="tc-btn tc-btn--pill tc-story__cta" href="/contacto/">Pide tu diagnóstico gratis ${ARROW}</a></li>
+      <li data-paso="4"><span class="tc-story__n">03</span><h3>Todo, <span class="tc-hl">ordenado en tu ERP</span></h3><p>Los datos llegan a tu programa de gestión, vinculados entre sí y listos para revisar. Tu equipo solo valida.</p><a class="tc-btn tc-btn--pill tc-story__cta" href="${PRUEBA}">Prueba IndunexIA gratis 14 días ${ARROW}</a></li>
     </ol>
     <div class="tc-story__bar" aria-hidden="true"><i></i></div>
   </div>
@@ -501,7 +506,7 @@ const CALC_PASOS = ['Material', 'Horas de máquina o de taller', 'Otros costes',
 P['erp-industria'] = {
   id: null, title: 'ERP para la industria',
   seo: ['ERP para talleres de mecanizado e industria | IndunexIA', 'Programa de gestión para talleres de mecanizado, calderería y reparación: costes y margen, presupuestos, albaranes firmados y facturas. Presupuesto gratis.', 'erp para talleres de mecanizado'],
-  html: page(`${pagehead('<a href="/soluciones/">Soluciones</a><span aria-hidden="true">/</span><span>ERP para la industria</span>', 'IndunexIA Gestión · ERP con IA para la industria', 'El ERP para la industria que se usa desde el móvil', 'Sabes lo que te cuesta cada trabajo, le pones tu margen y el presupuesto sale en minutos. Albaranes firmados, facturas, cobros y gastos en un solo programa, con un asistente de IA y Telegram para registrarlo todo sin sentarte al ordenador.', btn(DEMO_URL, DEMO_TXT) + btn('/diagnostico/', 'Reserva tu diagnóstico gratis', true), device(IMG.erp_calculadora, 'Calculadora de costes: lo que te cuesta el trabajo y el precio con tu margen', '<span class="tc-device__ok">✓</span><span><b>Coste + margen</b><small>Precio de venta listo para presupuestar</small></span>'))}
+  html: page(`${pagehead('<a href="/soluciones/">Soluciones</a><span aria-hidden="true">/</span><span>ERP para la industria</span>', 'IndunexIA Gestión · ERP con IA para la industria', 'El ERP para la industria que se usa desde el móvil', 'Sabes lo que te cuesta cada trabajo, le pones tu margen y el presupuesto sale en minutos. Albaranes firmados, facturas, cobros y gastos en un solo programa, con un asistente de IA y Telegram para registrarlo todo sin sentarte al ordenador.', btn(PRUEBA_ERP('gestion', 'erp-industria'), PRUEBA_TXT) + btn(DEMO_URL, DEMO_TXT, true), device(IMG.erp_calculadora, 'Calculadora de costes: lo que te cuesta el trabajo y el precio con tu margen', '<span class="tc-device__ok">✓</span><span><b>Coste + margen</b><small>Precio de venta listo para presupuestar</small></span>'))}
 <section class="tc-sec tc-sec--tight"><div class="tc-wrap"><div class="tc-stats tc-reveal"><div><b>Minutos</b><span>para un presupuesto con tu margen</span></div><div><b>1 clic</b><span>del albarán firmado a la factura</span></div><div><b>1 foto</b><span>para registrar un gasto</span></div><div><b>1 botón</b><span>para el paquete de la asesoría</span></div></div></div></section>
 ${demoVideo('erp', 'Tu taller de principio a fin, en 25 segundos', 'Un trabajo completo en IndunexIA Gestión, con datos de ejemplo: del plano al presupuesto, del albarán firmado a la factura, los cobros, los gastos y el trimestre. Te acompaña Tuerqui, nuestra mascota.', ['Presupuesto desde el plano con tus precios', 'Albarán firmado en el móvil y factura en un clic', 'Quién te debe y qué vence, de un vistazo', 'Gastos con una foto y el trimestre listo para tu asesor'])}
 <section class="tc-sec tc-sec--alt" id="talleres"><div class="tc-wrap">${head('Para quién', 'Pensado para talleres industriales', 'Nació en talleres de mecanizado y hoy se adapta a cualquier taller que presupueste, entregue y facture trabajos. Y se combina con empresas de otros sectores activando los módulos que cada una necesita.')}
@@ -644,14 +649,42 @@ ${FLOWNEXION_VISIBLE ? COLABORADORES : ''}
 ${band('Empieza por lo que más horas os quita', 'Te enviamos el diagnóstico por escrito, gratis y sin compromiso.')}`),
 };
 
+// Prueba gratis de 14 días (11-12-2026): destino principal de la web y de Instagram. Solo IndunexIA Gestión y Documentos.
+// Nada de topes de uso de la IA en ningún texto. La prueba vive en erp.transformaconia.com/prueba (no tocar desde aquí).
+P['prueba'] = {
+  title: 'Prueba gratis 14 días',
+  seo: ['Prueba gratis 14 días: ERP y documentos con IA | IndunexIA', 'Prueba gratis 14 días IndunexIA Gestión, el programa de gestión con IA para talleres e industria, e IndunexIA Documentos. Sin tarjeta y sin instalar nada.', 'prueba gratis erp industria'],
+  html: page(`${pagehead('<span>Prueba gratis</span>', 'Prueba gratis 14 días', 'Prueba IndunexIA 14 días gratis, con tu empresa', 'El programa de gestión y el de documentos con IA para talleres e industria. Entras en 30 segundos con datos de ejemplo y lo pruebas desde el ordenador o el móvil.', btn(PRUEBA_ERP(null, 'prueba'), 'Empezar mi prueba gratis') + btn('#incluye', 'Qué incluye', true), facts('En resumen', [['Duración', '14 días'], ['Tarjeta', 'No hace falta'], ['Instalar', 'Nada: navegador o móvil'], ['Hecho en', 'Murcia']]))}
+<section class="tc-sec tc-sec--tight" id="incluye"><div class="tc-wrap">${head('Qué incluye', 'Dos apps de la familia IndunexIA', 'Elige con cuál empezar. Las dos se prueban igual: gratis, 14 días y sin compromiso.')}<div class="tc-grid tc-grid--2">
+<article class="tc-box tc-box--star tc-reveal">${thumb('/erp-industria/') || icon('erp')}<h3>IndunexIA Gestión</h3><p>El programa de gestión con IA para talleres e industria.</p>${list(['Presupuestos con tu margen', 'Albaranes firmados en el móvil y factura en un clic', 'Cobros pendientes y vencidas de un vistazo', 'Gastos con una foto', 'Tuerqui, tu asistente, te prepara documentos y correos'])}<div class="tc-btns">${btn(PRUEBA_ERP('gestion', 'prueba'), 'Probar IndunexIA Gestión')}</div></article>
+<article class="tc-box tc-reveal">${thumb('/gestion-documental-ia/') || icon('carpeta')}<h3>IndunexIA Documentos</h3><p>Facturas, tickets y albaranes leídos y ordenados, sin teclear.</p>${list(['Haces una foto o subes el PDF', 'La IA lee proveedor, fecha, base, IVA y total', 'Comprueba las cuentas y avisa de duplicados', 'Todo ordenado y listo para tu gestoría'])}<div class="tc-btns">${btn(PRUEBA_ERP('documentos', 'prueba'), 'Probar IndunexIA Documentos')}</div></article>
+</div></div></section>
+<section class="tc-sec tc-sec--alt"><div class="tc-wrap">${head('Cómo funciona', 'Empezar cuesta 30 segundos')}<ol class="tc-steps" style="list-style:none;padding:0;margin:0">${[
+    ['Te apuntas', 'Tu nombre, tu empresa, tu sector y tu correo. Nada más.'],
+    ['Entras al momento', 'Con datos de ejemplo para verlo todo funcionando desde el primer minuto: presupuestos, albaranes, facturas, cobros y gastos.'],
+    ['Lo pruebas a tu ritmo', 'Desde el ordenador o el móvil, durante 14 días. Te escribimos con consejos para sacarle partido.'],
+    ['Decides tú', 'Si te convence, pulsas «Quiero usarlo con mis datos» y te preparamos el presupuesto gratis. Si no, la prueba se cierra sola.']].map(([t, p], n) => `<li class="tc-step tc-reveal"><span class="tc-step__when">Paso ${n + 1}</span><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol>
+<div class="tc-btns tc-reveal" style="margin-top:28px;justify-content:center"><a class="tc-btn tc-btn--pill" href="${PRUEBA_ERP(null, 'prueba')}" style="font-size:1.1rem;padding:18px 30px">Empezar mi prueba gratis ${ARROW}</a></div><p class="tc-nota tc-reveal" style="text-align:center;margin-top:10px">${PRUEBA_SUB}</p></div></section>
+<section class="tc-sec"><div class="tc-wrap">${head('Preguntas frecuentes', 'Antes de empezar la prueba')}${faq([
+    ['¿Tengo que pagar algo o dejar la tarjeta?', 'No. La prueba es gratis y no te pedimos tarjeta ni datos de pago.'],
+    ['¿Hay que instalar algo?', 'No. Funciona en el navegador del ordenador y en el móvil.'],
+    ['¿Qué pasa cuando terminan los 14 días?', 'La prueba se cierra sola. No se cobra nada ni se renueva. Si quieres seguir, te preparamos un presupuesto gratis y cerrado por escrito.'],
+    ['¿Puedo usarlo con los datos de mi empresa?', 'La prueba trae datos de ejemplo para que lo veas todo funcionando desde el primer minuto. Para trabajar con tus clientes y tus facturas reales, pulsa «Quiero usarlo con mis datos» dentro del programa y lo dejamos configurado contigo.'],
+    ['¿Y IndunexIA Presupuestos?', 'Todavía no está en la prueba gratis. En su página puedes pedir que te avisemos en cuanto lo esté.'],
+    ['¿Qué hacéis con mis datos?', 'Solo los usamos para darte acceso a la prueba y ayudarte con ella.'],
+    ['¿Quién está detrás?', 'Transforma con IA, un grupo de expertos en IA de Murcia con más de 2 años de experiencia. Venimos de la industria y construimos nosotros mismos lo que implantamos.'],
+  ])}</div></section>
+${band('Pruébalo con tu empresa', `14 días gratis. ${PRUEBA_SUB}.`, btn(PRUEBA_ERP(null, 'prueba'), 'Empezar mi prueba gratis'))}`),
+};
+
 // Enlace de la bio de Instagram: todo lo útil en un vistazo, pensado para el móvil.
 P['enlaces'] = {
   title: 'Enlaces',
-  seo: ['Enlaces · Transforma con IA', 'Diagnóstico gratis, apps IndunexIA para la industria y el blog de Transforma con IA, en un solo sitio.', ''],
+  seo: ['Enlaces · Transforma con IA', 'Prueba gratis 14 días, diagnóstico gratis, apps IndunexIA para la industria y el blog de Transforma con IA, en un solo sitio.', ''],
   html: page(`<section class="tc-sec" style="padding-top:110px"><div class="tc-wrap" style="max-width:560px">
 <div class="tc-head tc-reveal" style="text-align:center;display:block"><div>${eyebrow('Transforma con IA · Murcia')}<h1 style="font-size:clamp(28px,6vw,40px)">Menos papeles en tu taller o industria</h1><p>Te decimos gratis qué se puede automatizar en tu empresa. Empieza por aquí:</p></div></div>
 <div style="display:grid;gap:12px;margin-top:22px">
-${[['/diagnostico/', '📅 Reserva tu diagnóstico gratis', '30 minutos por videollamada. Elige día y hora en dos toques'],
+${[['/prueba/', '🎁 Pruébalo gratis 14 días', 'IndunexIA Gestión y Documentos. Sin tarjeta y sin instalar nada'], ['/diagnostico/', '📅 Reserva tu diagnóstico gratis', '30 minutos por videollamada. Elige día y hora en dos toques'],
    ['/contacto/', '📝 Prefiero contarlo por escrito', 'Nos cuentas cómo trabajas y en 48 h te decimos qué automatizar primero'],
    ['/erp-industria/', '⚙️ IndunexIA Gestión', 'El programa de gestión con IA para talleres e industria'],
    ['/presupuestos-desde-plano/', '📐 IndunexIA Presupuestos', 'Del plano o la foto al presupuesto con tus tarifas'],
@@ -697,7 +730,7 @@ P['automatizacion-procesos-ia'] = servicio({
 P['agentes-chatbots-ia'] = {
   title: 'Asistentes técnicos y chatbots',
   seo: ['Chatbot con IA para empresas y tiendas online | Transforma con IA', 'Asistente técnico con IA para tu web o tienda PrestaShop: fichas técnicas, comparativas, recomendaciones y compra desde el chat, 24/7. Diagnóstico y presupuesto gratis.', 'chatbot con IA para empresas'],
-  html: page(`${pagehead('<a href="/soluciones/">Soluciones</a><span aria-hidden="true">/</span><span>Asistentes técnicos y chatbots</span>', 'Asistentes técnicos con IA · 24/7', 'Un técnico de mostrador en tu web, que no se cansa y nunca cierra', 'Asistentes con IA con el perfil técnico de cada empresa: resuelven las dudas de tus clientes sobre materiales, medidas y compatibilidades, comparan productos, recomiendan lo adecuado y llevan a la compra directa en tu tienda online. Ya los hemos montado en empresas de Murcia y alrededores.', btn(DEMO_ASISTENTE, 'Pruébalo en una tienda de ejemplo') + btn('/diagnostico/', 'Reserva tu diagnóstico gratis', true), facts('En resumen', [['Precio', 'A consultar'], ['Presupuesto', 'Gratis, por escrito'], ['Plazo', '2 a 4 semanas'], ['Dónde', 'Web, PrestaShop, WooCommerce, WhatsApp']]))}
+  html: page(`${pagehead('<a href="/soluciones/">Soluciones</a><span aria-hidden="true">/</span><span>Asistentes técnicos y chatbots</span>', 'Asistentes técnicos con IA · 24/7', 'Un técnico de mostrador en tu web, que no se cansa y nunca cierra', 'Asistentes con IA con el perfil técnico de cada empresa: resuelven las dudas de tus clientes sobre materiales, medidas y compatibilidades, comparan productos, recomiendan lo adecuado y llevan a la compra directa en tu tienda online. Ya los hemos montado en empresas de Murcia y alrededores.', btn(DEMO_ASISTENTE, 'Pruébalo en una tienda de ejemplo') + btn(AVISO('la prueba gratis del asistente técnico'), 'Avísame cuando esté', true) + btn('/diagnostico/', 'Reserva tu diagnóstico gratis', true), facts('En resumen', [['Precio', 'A consultar'], ['Presupuesto', 'Gratis, por escrito'], ['Plazo', '2 a 4 semanas'], ['Dónde', 'Web, PrestaShop, WooCommerce, WhatsApp']]))}
 <section class="tc-sec tc-sec--tight"><div class="tc-wrap">${head('Qué hace', 'Lo que haría tu mejor técnico, a cualquier hora', 'Responde con TUS datos: tu catálogo, tus fichas, tus tarifas y la información de tu empresa. Si no sabe algo, lo dice y te pasa el contacto.')}<div class="tc-grid tc-grid--3">${[
     ['lupa', 'Fichas técnicas al momento', 'Medidas, materiales, presiones, roscas, normas… La ficha completa de cada referencia en segundos, sin buscar en PDF.'],
     ['objetivo', 'Recomienda según el uso', 'El cliente cuenta qué necesita («empujar 100 kg a 6 bar», «agua a 120 °C») y el asistente propone la opción adecuada y explica por qué.'],
@@ -728,9 +761,9 @@ ${band('¿Quieres uno así para tu empresa?', 'Cuéntanos qué te preguntan tus 
 let CAPT = {};
 try { CAPT = JSON.parse(fs.readFileSync(new URL('./web-capturas-productos.json', import.meta.url), 'utf8')); } catch {}
 const planesApp = (lista, sufijo) => `<div class="tc-planes">${lista.map((p) => `<article class="tc-plan${p.top ? ' tc-plan--top' : ''} tc-reveal">${p.top ? '<span class="tc-plan__tag">El más elegido</span>' : ''}<h3>${p.nombre}</h3><p class="tc-plan__para">${p.para}</p><p class="tc-plan__precio"><b>A consultar</b><small>${sufijo} · presupuesto gratis</small></p>${list(p.incluye)}</article>`).join('')}</div>`;
-const producto = ({ slug, crumb, eb, h1, lead, seo, resumen, capturas = [], demo = null, pasos, hace, planes, sufijo, puesta, notaPrecio, faqs, ejemplo, schema, guiasL = [] }) => ({
+const producto = ({ slug, crumb, eb, h1, lead, seo, resumen, capturas = [], demo = null, pasos, hace, planes, sufijo, puesta, notaPrecio, faqs, ejemplo, schema, guiasL = [], prueba = null, aviso = null }) => ({
   title: crumb, seo,
-  html: page(`${pagehead(`<a href="/soluciones/">Soluciones</a><span aria-hidden="true">/</span><span>${crumb}</span>`, eb, h1, lead, btn('/diagnostico/', 'Reserva tu diagnóstico gratis') + (ejemplo ? btn(ejemplo[0], ejemplo[1], true) : btn('/soluciones/#familia', 'Ver la familia IndunexIA', true)), facts('En resumen', resumen))}
+  html: page(`${pagehead(`<a href="/soluciones/">Soluciones</a><span aria-hidden="true">/</span><span>${crumb}</span>`, eb, h1, lead, prueba ? btn(prueba, PRUEBA_TXT) + btn('/diagnostico/', 'Reserva tu diagnóstico gratis', true) : btn('/diagnostico/', 'Reserva tu diagnóstico gratis') + (ejemplo ? btn(ejemplo[0], ejemplo[1], true) : btn('/soluciones/#familia', 'Ver la familia IndunexIA', true)) + (aviso ? btn(aviso, 'Avísame cuando esté', true) : ''), facts('En resumen', resumen))}
 ${capturas.filter(([k]) => CAPT[k]).length ? sec(shots(capturas.filter(([k]) => CAPT[k]).map(([k, alt, cap]) => [CAPT[k], alt, cap])), 'tc-sec--tight') : ''}
 ${demo ? demoVideo(...demo, '') : ''}
 <section class="tc-sec tc-sec--alt"><div class="tc-wrap">${head('Cómo se usa', pasos[0], pasos[1])}<ol class="tc-steps" style="list-style:none;padding:0;margin:0">${pasos[2].map(([t, p], n) => `<li class="tc-step tc-reveal"><span class="tc-step__when">Paso ${n + 1}</span><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol></div></section>
@@ -738,12 +771,13 @@ ${demo ? demoVideo(...demo, '') : ''}
 <section class="tc-sec tc-sec--alt" id="precio"><div class="tc-wrap">${head('Planes', 'Planes sin permanencia', `La puesta en marcha la dejamos configurada contigo y el presupuesto te lo enviamos gratis por escrito. ${notaPrecio}`)}${planesApp(planes, sufijo)}</div></section>
 <section class="tc-sec"><div class="tc-wrap">${head('Preguntas frecuentes', 'Dudas habituales')}${faq(faqs)}</div></section>
 ${guias(guiasL)}
-${band('¿Lo vemos con tus documentos?', 'Te decimos por escrito si encaja en tu empresa y cuánto costaría. Gratis.')}
+${prueba ? band('¿Lo pruebas con tu empresa?', `14 días gratis. ${PRUEBA_SUB}.`, btn(prueba, PRUEBA_TXT)) : aviso ? band('¿Quieres probarlo antes que nadie?', 'Déjanos tu correo y te avisamos en cuanto puedas probarlo gratis.', btn(aviso, 'Avísame cuando esté')) : band('¿Lo vemos con tus documentos?', 'Te decimos por escrito si encaja en tu empresa y cuánto costaría. Gratis.')}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`),
 });
 
 P['presupuestos-desde-plano'] = producto({
   guiasL: [['Coste hora máquina: cómo calcularlo', '/coste-hora-maquina-taller/', 'La base para presupuestar sin perder dinero'], ['ERP para talleres: qué necesita uno pequeño', '/erp-taller-pequeno/', 'Lo imprescindible antes de elegir programa']],
+  aviso: AVISO('IndunexIA Presupuestos'),
   slug: 'presupuestos-desde-plano', crumb: 'IndunexIA Presupuestos', eb: 'IndunexIA Presupuestos · de la familia IndunexIA',
   h1: 'Presupuestos desde un plano o una foto, con tus tarifas, en un minuto',
   lead: 'Subes el plano, el croquis o una foto con medidas. La IA mide piezas, kilos, cortes, soldaduras y horas; el programa aplica tus precios y tu cliente acepta con un enlace.',
@@ -775,7 +809,7 @@ P['presupuestos-desde-plano'] = producto({
     ['¿Usa mis precios?', 'Sí. Pones tu €/hora de cada máquina, tu €/kg de cada material, tus metros de corte, soldadura o pintura y tu margen. En la puesta en marcha lo dejamos configurado contigo.'],
     ['¿Se conecta con mi programa?', 'Sí, a partir del plan Profesional: API y avisos automáticos cuando un presupuesto se crea o se acepta. Si tu programa no tiene API, valoramos cómo adaptarlo.'],
   ],
-  schema: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'IndunexIA Presupuestos', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: 'Presupuestos desde plano o foto con IA para talleres e industria, con las tarifas de cada empresa.', offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: '39', highPrice: '129' }, publisher: { '@type': 'Organization', name: 'Transforma con IA', url: 'https://transformaconia.com' } },
+  schema: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'IndunexIA Presupuestos', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: 'Presupuestos desde plano o foto con IA para talleres e industria, con las tarifas de cada empresa.', publisher: { '@type': 'Organization', name: 'Transforma con IA', url: 'https://transformaconia.com' } },
 });
 
 const _servicioDocumentalAntiguo = servicio({
@@ -800,6 +834,7 @@ const _servicioDocumentalAntiguo = servicio({
 
 P['gestion-documental-ia'] = producto({
   guiasL: [['Automatizar facturas de proveedores', '/automatizar-facturas-proveedores/', 'Del correo al ERP: qué se lee, qué se revisa y cuánto cuesta'], ['Verifactu para pymes industriales', '/verifactu-pymes-industriales/', 'Qué cambia en tu facturación y cuándo'], ['Pagos y cobros automáticos con IA', '/pagos-automaticos-facturas-ia/', 'Compras y cobros sin perseguir papeles']],
+  prueba: PRUEBA_ERP('documentos', 'gestion-documental-ia'),
   slug: 'gestion-documental-ia', crumb: 'IndunexIA Documentos', eb: 'IndunexIA Documentos · gestión documental con IA',
   h1: 'Gestión documental con IA: facturas y albaranes ordenados solos en tu carpeta',
   lead: 'Haz una foto o sube el PDF. La IA lee la factura, el ticket o el albarán, comprueba las cuentas y el CIF, avisa de duplicados y lo guarda en la carpeta de tu ordenador con su nombre. Adiós al archivador.',
@@ -830,7 +865,7 @@ P['gestion-documental-ia'] = producto({
     ['¿Sirve para la gestoría?', 'Sí: cada trimestre descargas el libro de facturas recibidas en Excel, con fecha, proveedor, CIF, base, IVA y total.'],
     ['¿Dónde quedan mis documentos?', 'En tu ordenador, en la carpeta que elijas. La copia en la nube está en servidores de la UE y puedes hacer que se borre al archivar.'],
   ],
-  schema: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'IndunexIA Documentos', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: 'Gestión documental con IA: lee facturas, tickets y albaranes, comprueba los datos y los guarda ordenados en la carpeta del ordenador.', offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: '29', highPrice: '99' }, publisher: { '@type': 'Organization', name: 'Transforma con IA', url: 'https://transformaconia.com' } },
+  schema: { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'IndunexIA Documentos', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: 'Gestión documental con IA: lee facturas, tickets y albaranes, comprueba los datos y los guarda ordenados en la carpeta del ordenador.', publisher: { '@type': 'Organization', name: 'Transforma con IA', url: 'https://transformaconia.com' } },
 });
 
 P['desarrollo-a-medida-ia'] = servicio({

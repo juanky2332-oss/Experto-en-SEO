@@ -297,6 +297,9 @@ add_action( 'wp_footer', function () {
     if(/^mailto:|^tel:|\/contacto\/|\/diagnostico\/|\/diseno-web\/|wa\.me/.test(h)||a.matches('.tc-btn,.tc-webband__b,.tc-sticky a'))tcMedir('clic',(a.textContent.trim().replace(/\s+/g,' ').slice(0,60)||h)+' → '+h.replace('https://transformaconia.com',''));},{passive:true});
   try{var cm=sessionStorage.getItem('tcCalc'),ct=document.querySelector('form[data-tc-form="contacto"] textarea[name=mensaje]');
     if(cm&&ct){if(!ct.value)ct.value=cm;sessionStorage.removeItem('tcCalc');}}catch(x){}
+  // ?motivo=… (botón «Quiero usarlo con mis datos» de la prueba, «Avísame cuando esté»): rellena el asunto del mensaje
+  try{var mo=(new URLSearchParams(location.search).get('motivo')||'').replace(/[\x00-\x1f<>]/g,'').trim().slice(0,120),mt=document.querySelector('form[data-tc-form="contacto"] textarea[name=mensaje]');
+    if(mo&&mt&&!mt.value){mt.value=mo+'. ';}}catch(x){}
   var FORM='https://paneln8n.transformaconia.com/webhook/web-transformaconia';
   document.addEventListener('submit',function(e){
     var f=e.target; if(!f.matches||!f.matches('form[data-tc-form]'))return; e.preventDefault();
@@ -938,14 +941,14 @@ body.single-post .content-inner table th,body.single-post .content-inner table t
 </style>
 	<?php
 }, 30 );
-/* Botón fijo «Diagnóstico gratis» en el móvil: aparece al bajar y se esconde cuando hay un formulario o la llamada final a la vista */
+/* Botón fijo «Pruébalo gratis 14 días» en el móvil: aparece al bajar y se esconde cuando hay un formulario o la llamada final a la vista */
 add_action( 'wp_footer', function () {
-	if ( is_page( array( 'contacto', 'diagnostico' ) ) || is_404() ) {
+	if ( is_page( array( 'contacto', 'diagnostico', 'prueba' ) ) || is_404() ) {
 		return;
 	}
 	?>
-<?php $tc_erp = is_page( 'erp-industria' ); ?>
-<div class="tc-sticky" aria-hidden="true"><a href="<?php echo esc_url( $tc_erp ? TC_DEMO_URL : home_url( '/diagnostico/' ) ); ?>" tabindex="-1"><?php echo $tc_erp ? 'Ver IndunexIA Gestión por dentro' : 'Reserva tu diagnóstico gratis'; ?> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<?php /* 11-12-2026: en todas las páginas, la prueba gratis de 14 días */ ?>
+<div class="tc-sticky" aria-hidden="true"><a href="<?php echo esc_url( home_url( '/prueba/' ) ); ?>" tabindex="-1">Pruébalo gratis 14 días <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 <script id="tc-sticky-js">
 (function(){var s=document.querySelector('.tc-sticky');if(!s)return;document.body.classList.add('tc-con-sticky');
   var tapan=0,antes=null,mostrar=function(){var on=window.scrollY>window.innerHeight*.9&&!tapan;if(on===antes)return;antes=on;s.classList.toggle('is-on',on);s.setAttribute('aria-hidden',on?'false':'true');s.firstElementChild.tabIndex=on?0:-1;};
