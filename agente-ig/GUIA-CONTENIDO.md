@@ -18,6 +18,9 @@ Versión 2.0 · 19-11-2026 · acordada con Juan Carlos tras el estudio de la cue
 - **Destacadas:** «Prueba gratis», «Gestión», «Documentos» y «Presupuestos», con portadas `DestacadaTuerqui`.
 - **Relanzamiento el 7-1-2027:** 3 reels de la prueba, fijados arriba del perfil.
 
+### Textos de las publicaciones (11-12-2026)
+Cortos y con iconos sutiles: gancho de una línea + 3 puntos con icono + «🎁 Pruébalo gratis 14 días: enlace en el perfil» + 5 hashtags (350-500 caracteres). Detalle en ESTILO-CUENTA «Textos».
+
 ## 0. La idea que manda
 - **El 98 % de quien nos ve NO nos sigue** (357 de 363 cuentas en 30 días). Nos ven porque **Instagram nos recomienda**, no por los seguidores ni por los hashtags.
 - Instagram recomienda lo que **se ve entero, se guarda y se comparte**. Todo lo de esta guía va a eso.

@@ -75,7 +75,7 @@ main{max-width:980px;margin:0 auto}h1{font-size:26px;margin:8px 0 4px}p.sub{colo
 @media(max-width:640px){.pieza{grid-template-columns:1fr}.media{max-width:280px}}
 </style></head><body><main>
 <h1>Instagram: lo que va a salir</h1>
-<p class="sub">Generado el ${esc(new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' }))} desde el plan diario y la cola. Los reels salen a las 13:00; las historias, a las 13:10 de los días que tocan. Si cambias algo, pídeme que la regenere.</p>
+<p class="sub">Generado el ${esc(new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' }))} desde el plan diario y la cola. Los reels salen a las 21:00 de lunes a viernes y a las 22:30 los sábados; las historias, a las 20:30 de lunes a viernes. Si cambias algo, pídeme que la regenere.</p>
 ${PROPUESTA ? PRUEBA14 : ''}
 ${dias || '<p>No hay nada planificado.</p>'}
 <section class="dia"><h2>Banco de historias <small>salen en este orden</small></h2><div class="hists">${historias || '<p>Vacío.</p>'}</div></section>

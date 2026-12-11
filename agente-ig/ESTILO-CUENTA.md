@@ -32,6 +32,7 @@ Dicho por el dueño el 07-11: la voz se nota de IA y hay que entrar por los ojos
 - Zona segura de historias: nada importante en los 250 px de arriba y de abajo.
 
 ## Textos
+- **Formato fijo desde el 11-12-2026 (dueño: «mucho texto sin iconos no ayuda a la lectura; sutil y profesional»)**: 350-500 caracteres. 1) Gancho de una línea con UN emoji al final. 2) Línea en blanco y, si hace falta, una frase corta de entrada. 3) **Tres puntos** cortos (una línea cada uno), cada uno empezando por un icono que tenga que ver (🔎 📂 🔔 📝 ⚙️…), sin guiones «—». 4) Si hace falta, una nota de una línea (datos de ejemplo, escena hecha con IA, lo médico al equipo…). 5) Cierre: «🎁 Pruébalo gratis 14 días: enlace en el perfil.» + «Sin tarjeta y sin instalar nada · Programa real con datos de ejemplo.» (asistente: «👉 ¿Lo quieres en tu empresa? Pide tu diagnóstico gratis por videollamada: enlace en el perfil.»). 6) 5 hashtags. Nada de párrafos largos ni listas de 5-6 puntos. Los textos aprobados en la vista previa llevan `datos.texto_fijo` y el editor no los toca. Ejemplos: `n8n/ig-textos-cortos.json`.
 - Castellano de aquí, natural, cercano y profesional. Decir «empresas» (nada de términos de nicho repetidos).
 - Ganchos que se turnan: afirmación rotunda · situación concreta del taller · «Ejemplo:» con números marcados como ejemplo · antes/después · pregunta (como mucho 1 de cada 3).
 - Llamadas a la acción que se turnan (nunca la misma que en las 2 anteriores): **«Pruébalo gratis 14 días: enlace en el perfil» (lo de Gestión y Documentos, desde el 11-12-2026; ver GUIA-CONTENIDO «★ Prueba gratis 14 días»)** · diagnóstico gratis por escrito · «Guárdalo para cuando lo necesites» · «Cuéntanos en comentarios…» · «Mándaselo a quien lleva los papeles» · «Te lo enviamos por escrito: enlace en el perfil».
@@ -41,7 +42,7 @@ Dicho por el dueño el 07-11: la voz se nota de IA y hay que entrar por los ojos
 ## Control de calidad (automático, antes de subir NADA)
 `src/lib/ig-calidad.ts`, llamado desde `subir()`:
 1. Reglas fijas de arriba, comprobadas con código. Si no las cumple, **no se publica** y llega un 🛑 a Telegram.
-2. Un editor compara el texto con las últimas 8 publicaciones del perfil y, si repite gancho, estructura, emojis o llamada a la acción, lo reescribe con los mismos datos. Las cifras tienen que salir idénticas o se queda el original.
+2. Si el texto lleva `datos.texto_fijo` (ya lo vio el dueño en la vista previa), sale tal cual. Si no, un editor compara el texto con las últimas 8 publicaciones del perfil y, si repite gancho, estructura, emojis o llamada a la acción, lo reescribe con los mismos datos. Las cifras tienen que salir idénticas o se queda el original.
 - Ensayo sin publicar: `/revisar` en Telegram (la siguiente) o `/revisar <id>`.
 
 ## Destacadas (las crea él desde el móvil, una vez)

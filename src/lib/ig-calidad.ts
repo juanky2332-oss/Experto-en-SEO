@@ -147,11 +147,16 @@ export async function revisarTexto(
   tipo: string,
   recientes: string[],
   portada?: string | null,
+  fijo = false,
 ): Promise<Revision> {
   const original = pulir(texto);
   const problemas = [...reglasFijas(original, tipo), ...portadaSinCaras(tipo, portada)];
   if (problemas.length)
     return { ok: false, texto: original, cambios: [], problemas };
+  // 11-12-2026: los textos que el dueño ya ha visto en la vista previa (datos.texto_fijo) salen tal cual: el editor IA los
+  // reescribía en párrafos largos sin iconos y les cambiaba la llamada a la prueba gratis. Las reglas fijas se siguen aplicando.
+  if (fijo)
+    return { ok: true, texto: original, cambios: [], problemas: [], nota: "texto aprobado en la vista previa: sale tal cual" };
   if (!recientes.length || tipo === "historia")
     return {
       ok: true,

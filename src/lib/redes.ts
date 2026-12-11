@@ -134,7 +134,7 @@ async function esperarListos(c: Cred, ids: string[], esperaMax = 40_000) {
 // ---------------------------------------------------------------- cola
 export type ElementoCola = {
   id: string; tipo: "reel" | "noticia" | "carrusel" | "historia"; titulo: string; texto: string; video_url: string | null; portada_url: string | null; historia_url: string | null;
-  fecha: string | null; estado: string; ig_url: string | null; datos: { imagenes?: string[] } | null;
+  fecha: string | null; estado: string; ig_url: string | null; datos: { imagenes?: string[]; texto_fijo?: boolean } | null;
 };
 
 /** Los textos de las últimas publicaciones del perfil (para que el editor no repita). */
@@ -210,7 +210,7 @@ export async function subir(id: string): Promise<string> {
   // control de calidad: reglas de marca (si no las cumple, no se sube) y que no repita las últimas publicaciones
   // 14-11-2026: las noticias del blog van SOLO a historias (en el feed rompían la cuadrícula y llegaban a 0-3 cuentas)
   if (e.tipo !== "historia" && e.tipo !== "noticia") {
-    const rev = await revisarTexto(e.texto, e.tipo, await ultimosTextos(c), e.portada_url);
+    const rev = await revisarTexto(e.texto, e.tipo, await ultimosTextos(c), e.portada_url, e.datos?.texto_fijo === true);
     if (!rev.ok) {
       await sql`update seo.ig_cola set estado = 'propuesto', error = ${"Control de calidad: " + rev.problemas.join("; ")} where id = ${id}`;
       return `🛑 <b>No he subido «${esc(e.titulo)}»</b>: no pasa el control de calidad.\n${rev.problemas.map((x) => "• " + esc(x)).join("\n")}\nLo corrijo en cuanto abras Claude Code.`;
@@ -326,6 +326,6 @@ export async function ensayar(id?: string) {
     ? await sql<ElementoCola[]>`select *, fecha::text as fecha from seo.ig_cola where id = ${id}`
     : await sql<ElementoCola[]>`select *, fecha::text as fecha from seo.ig_cola where tipo in ('reel', 'carrusel') and estado in ('pendiente', 'propuesto') order by fecha nulls last, id limit 1`;
   if (!e) return { ok: false as const, motivo: "No encuentro ese elemento" };
-  const rev = await revisarTexto(e.texto, e.tipo, await ultimosTextos(c), e.portada_url);
+  const rev = await revisarTexto(e.texto, e.tipo, await ultimosTextos(c), e.portada_url, e.datos?.texto_fijo === true);
   return { ok: true as const, id: e.id, titulo: e.titulo, fecha: e.fecha, original: e.texto, pasa: rev.ok, texto: rev.texto, cambios: rev.cambios, problemas: rev.problemas, nota: rev.nota };
 }

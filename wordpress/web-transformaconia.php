@@ -434,12 +434,12 @@ add_filter( 'the_content', function ( $c ) {
 		'ia-en-la-industria'    => array(
 			'¿Tienes un taller o una planta con un caso parecido?',
 			'Trabajamos con talleres y empresas industriales de toda España. Cuéntanos qué os quita más tiempo y te decimos, sin compromiso, qué se puede automatizar y cómo encaja con vuestro programa de gestión.',
-			array( array( '/industria/', 'IA para la industria →', true ), array( '/erp-industria/', 'ERP para la industria', false ) ),
+			array( array( '/industria/', 'IA para la industria →', true ), array( '/prueba/', 'Prueba gratis 14 días', false ) ),
 		),
 		'gestion-y-facturacion' => array(
 			'¿Sigues tecleando facturas y albaranes a mano?',
-			'Montamos programas de gestión y lectura de documentos con IA para pymes y talleres, siempre con una persona que revisa antes de registrar nada. Te enseñamos cómo quedaría en tu empresa.',
-			array( array( '/erp-industria/', 'ERP para la industria →', true ), array( '/gestion-documental-ia/', 'IndunexIA Documentos', false ) ),
+			'IndunexIA Gestión hace presupuestos, albaranes, facturas y cobros, e IndunexIA Documentos lee solas las facturas de tus proveedores. Pruébalos 14 días gratis, sin tarjeta y sin instalar nada.',
+			array( array( '/prueba/', 'Pruébalo gratis 14 días →', true ), array( '/erp-industria/', 'Ver IndunexIA Gestión', false ) ),
 		),
 		'actualidad-ia'         => array(
 			'¿Qué puede hacer esto por tu empresa?',
