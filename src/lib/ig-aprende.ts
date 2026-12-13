@@ -96,6 +96,55 @@ export async function resumenSemanal(hasta = dia(new Date()), guardar = true): P
     for (const d of ant.decisiones ?? []) revision.push(`«${d}» → seguidores ${fin - (inicio ?? fin) >= 0 ? "+" : ""}${fin - (inicio ?? fin)} (la semana anterior ${ant.seguidores.fin - (ant.seguidores.inicio ?? ant.seguidores.fin) >= 0 ? "+" : ""}${ant.seguidores.fin - (ant.seguidores.inicio ?? ant.seguidores.fin)}), alcance ${alcance}${dif(alcance, ant.alcance)}.`);
   }
   if (megusta.length && quien[0]) aprendizajes.push(`Quien más nos da me gusta: @${quien[0].cuenta} (${quien[0].n}). Si es una empresa que encaja, merece un mensaje.`);
+  // ---- 13-12-2026 (él: «que todos los estudios se tengan en cuenta para hacer mejor los siguientes reels, publicaciones e
+  // historias»): además de la semana, lo que dice TODO el histórico de las últimas 8 semanas. Solo con muestra mínima.
+  {
+    type H = { tipo: string; publicado_at: Date; datos: { vistas?: number; retencionMs?: number; texto?: string } };
+    const hist = await sql<H[]>`select tipo, publicado_at, datos from seo.ig_metricas
+      where publicado_at >= ${sumar(hasta, -56)}::date and publicado_at < ${sumar(hasta, 1)}::date and datos->>'error' is null order by publicado_at`;
+    const vis = (h: H) => Number(h.datos.vistas ?? 0);
+    const media = (xs: number[]) => (xs.length ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length) : 0);
+    const diaS = (d: Date) => d.toLocaleDateString("en-GB", { weekday: "short", timeZone: "Europe/Madrid" });
+    const tit = (h: H) => (h.datos.texto ?? "").split("\n")[0].slice(0, 45);
+    const reels = hist.filter((h) => h.tipo === "reel");
+    // día: sábado noche frente a entre semana (GUIA §5: si no rinde más, se vuelve a entre semana)
+    const sab = reels.filter((r) => diaS(r.publicado_at) === "Sat"), entre = reels.filter((r) => !["Sat", "Sun"].includes(diaS(r.publicado_at)));
+    if (sab.length >= 3 && entre.length >= 3) {
+      const a = media(sab.map(vis)), b = media(entre.map(vis));
+      aprendizajes.push(`8 semanas: los reels del sábado noche hacen ${a} visualizaciones de media y los de entre semana ${b}.`);
+      if (a >= b * 1.5) decisiones.push("Mantener el reel del sábado a las 22:30 y poner ahí el más fuerte de la semana.");
+      else if (a <= b * 0.8) decisiones.push("El sábado ya no rinde más que entre semana: los reels vuelven a entre semana a las 21:00.");
+    }
+    // formato: carrusel frente a reel
+    const car = hist.filter((h) => h.tipo === "carrusel");
+    if (car.length >= 2 && reels.length >= 4) {
+      const a = media(car.map(vis)), b = media(reels.map(vis));
+      aprendizajes.push(`Carruseles: ${a} visualizaciones de media frente a ${b} de los reels.`);
+      if (a < b * 0.4) decisiones.push("Los carruseles apenas llegan: como mucho 1 cada 2 semanas, y solo de los que se guardan (lista de errores, comparativa).");
+    }
+    // cuánto se quedan viendo
+    const ret = reels.slice(-8).map((r) => Number(r.datos.retencionMs ?? 0)).filter(Boolean);
+    if (ret.length >= 4) {
+      const s = Math.round(media(ret) / 1000);
+      aprendizajes.push(`La gente se queda ${s} s de media en los últimos ${ret.length} reels: el problema y lo más llamativo, antes del segundo ${Math.max(3, s - 2)}.`);
+    }
+    // temas que funcionan y los que no
+    if (reels.length >= 6) {
+      const o = [...reels].sort((a, b) => vis(b) - vis(a));
+      aprendizajes.push(`Más vistos: ${o.slice(0, 3).map((r) => `«${tit(r)}» (${vis(r)})`).join(", ")}. Menos: ${o.slice(-3).map((r) => `«${tit(r)}» (${vis(r)})`).join(", ")}. Repetir el tipo de tema de los primeros.`);
+    }
+    // historias: a qué hora las ven más
+    const porHora = new Map<string, number[]>();
+    for (const h of hist.filter((x) => x.tipo === "historia")) {
+      const hh = h.publicado_at.toLocaleTimeString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/Madrid" }).slice(0, 2);
+      porHora.set(hh, [...(porHora.get(hh) ?? []), vis(h)]);
+    }
+    const horas = [...porHora.entries()].filter(([, xs]) => xs.length >= 3).map(([hh, xs]) => ({ hh, m: xs.reduce((s, x) => s + x, 0) / xs.length, n: xs.length })).sort((a, b) => b.m - a.m);
+    if (horas.length >= 2) {
+      aprendizajes.push(`Historias: se ven más las de las ${horas[0].hh} h (${horas[0].m.toFixed(1)} de media, ${horas[0].n}) que las de las ${horas.at(-1)!.hh} h (${horas.at(-1)!.m.toFixed(1)}).`);
+      if (horas[0].m >= horas.at(-1)!.m * 1.5 && horas[0].m >= 2) decisiones.push(`Subir las historias sueltas a las ${horas[0].hh} h (es cuando más se ven).`);
+    }
+  }
   if (!aprendizajes.length) aprendizajes.push("Aún hay pocos datos esta semana: sigo apuntándolo todo para la próxima.");
 
   const semana: Semana = {
