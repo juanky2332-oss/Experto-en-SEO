@@ -146,7 +146,8 @@ export type Revision = {
 /** 11-12-2026: portadas de reel siempre PortadaDemo con Tuerqui (nunca caras de personas). Las buenas viven en /ig/portadas-tuerqui/. */
 export function portadaSinCaras(tipo: string, portada?: string | null): string[] {
   if (tipo !== "reel" || !portada) return [];
-  return /\/ig\/portadas-tuerqui\//.test(portada) ? [] : ["Portada que no es la de Tuerqui (PortadaDemo en /ig/portadas-tuerqui/): puede llevar caras de personas"];
+  // 13-12-2026: también las portadas «de qué va» (PortadaTema, Tuerqui + lo que pasa en el vídeo) en /ig/portadas-tema/
+  return /\/ig\/portadas-(tuerqui|tema)\//.test(portada) ? [] : ["Portada que no es de Tuerqui (PortadaTema en /ig/portadas-tema/ o PortadaDemo en /ig/portadas-tuerqui/): puede llevar caras de personas"];
 }
 
 export async function revisarTexto(

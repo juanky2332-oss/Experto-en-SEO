@@ -13,7 +13,7 @@ Versión 2.0 · 19-11-2026 · acordada con Juan Carlos tras el estudio de la cue
   - Presupuestos (IndunexIA Presupuestos, todavía sin prueba) → «Comenta PRESUPUESTOS y te aviso».
   - Asistente, automatización y servicios a medida → diagnóstico gratis, como hasta ahora.
 - **Nunca** se habla del gasto ni de topes de la IA: ni «céntimos», ni «límite de IA», ni «uso limitado» (`ig-calidad` lo rechaza).
-- **Portadas: siempre `PortadaDemo` con Tuerqui en el centro, nunca caras de personas**, un color por app (Gestión morado, Documentos azul, Presupuestos naranja, Asistente verde). Se sirven en `demo.transformaconia.com/ig/portadas-tuerqui/`; `ig-calidad` rechaza un reel con otra portada.
+- **Portadas: siempre `PortadaTema` (desde el 13-12-2026), nunca caras de personas**: dato en grande + gancho en dos líneas + la notificación concreta de lo que pasa en el vídeo + Tuerqui a un lado + beneficio abajo, para que de un vistazo se sepa de qué va. Un color por app (Gestión morado, Documentos azul, Presupuestos naranja, Asistente verde). Se sirven en `demo.transformaconia.com/ig/portadas-tema/`; `ig-calidad` rechaza un reel con una portada de fuera de /portadas-tema/ o /portadas-tuerqui/.
 - **Bio** (la pone él desde el móvil): «🔩 Programas con IA para talleres e industria / 🎁 Pruébalos gratis 14 días / 📍 Murcia · toda España / 👇 Prueba gratis». Enlace: `https://transformaconia.com/prueba/?utm_source=instagram&utm_medium=bio` (título «Prueba gratis 14 días»); segundo enlace: `/enlaces/`.
 - **Destacadas:** «Prueba gratis», «Gestión», «Documentos» y «Presupuestos», con portadas `DestacadaTuerqui`.
 - **Relanzamiento el 7-1-2027:** 3 reels de la prueba, fijados arriba del perfil.
